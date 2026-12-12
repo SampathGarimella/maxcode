@@ -87,7 +87,7 @@ export default function LoginMenu() {
         onClick={() => {
           setOpen((value) => (supportsHover() ? true : !value));
         }}
-        className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-3 sm:px-4 text-sm font-semibold text-slate-900 shadow-sm transition-colors hover:border-[#2563EB]/40 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+        className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-3 sm:px-4 text-sm font-semibold text-slate-900 shadow-sm transition-colors hover:border-[#695630]/40 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#695630]"
         aria-haspopup="menu"
         aria-expanded={open}
         data-testid="top-login-menu-button"
@@ -108,7 +108,7 @@ export default function LoginMenu() {
       >
         <div className="w-[min(92vw,22rem)] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
           <div className="border-b border-slate-100 px-4 py-3">
-            <div className="text-xs uppercase tracking-[0.18em] font-bold text-[#2563EB]">
+            <div className="text-xs uppercase tracking-[0.18em] font-bold text-[#695630]">
               {user ? "Logged in" : "Choose portal"}
             </div>
             {user?.email && <div className="mt-1 truncate text-xs text-slate-500">{user.email}</div>}

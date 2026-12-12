@@ -63,7 +63,7 @@ const SERVICES = [
     title: "Consultants on contract",
     blurb:
       "Place vetted senior engineers on your team on 3-12 month contracts. Scale up or down on demand.",
-    tag: { label: "Flagship offer", color: "bg-blue-50 text-blue-700" },
+    tag: { label: "Flagship offer", color: "bg-[#EDE3D0] text-[#695630]" },
   },
   {
     title: "Dedicated dev squads",
@@ -176,7 +176,7 @@ const TAG_STYLES = {
   "Hot role": "bg-amber-50 text-amber-700",
   Urgent: "bg-rose-50 text-rose-700",
   "15% commission": "bg-amber-50 text-amber-700",
-  "US project": "bg-blue-50 text-blue-700",
+  "US project": "bg-[#EDE3D0] text-[#695630]",
 };
 
 const EXPERIENCE_TAG_RE = /yrs?\s*exp|Any exp/i;
@@ -1057,7 +1057,7 @@ export default function HomePage() {
       <footer className="border-t border-[#F8F4EB]/15 bg-[#0A192F] py-9">
         <div className="max-w-7xl mx-auto px-6 md:px-10 flex flex-col md:flex-row gap-4 text-xs text-[#D1D9E5] md:items-center md:justify-between">
           <div>
-            © {new Date().getFullYear()} SaturnMax Technologies Private Limited, India
+            © 2027 SaturnMax Technologies Private Limited, India
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <a href="#contact" className="hover:text-[#E7D3AD]">Privacy</a>

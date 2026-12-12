@@ -162,11 +162,11 @@
   place-items: center;
   gap: 1rem;
   padding: clamp(1.5rem, 4vw, 3rem);
-  color: #ffffff;
+  color: #f8f4eb;
   text-align: center;
   background:
-    radial-gradient(circle at 20% 15%, rgba(37, 99, 235, 0.48), transparent 32%),
-    linear-gradient(135deg, #0a192f 0%, #111827 48%, #1d4ed8 100%);
+    radial-gradient(circle at 20% 15%, rgba(177, 146, 96, 0.22), transparent 32%),
+    linear-gradient(135deg, #0a192f 0%, #102139 48%, #162a43 100%);
 }
 
 .hero-video-fallback__kicker {
@@ -174,12 +174,12 @@
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #bfdbfe;
+  color: #e7d3ad;
 }
 
 .hero-video-fallback__title {
   max-width: 42rem;
-  font-family: "Outfit", "Cabinet Grotesk", sans-serif;
+  font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(1.4rem, 4vw, 3.5rem);
   font-weight: 800;
   line-height: 1.05;
@@ -193,7 +193,7 @@
 }
 
 .hero-video-fallback__grid span {
-  border: 1px solid rgba(191, 219, 254, 0.36);
+  border: 1px solid rgba(231, 211, 173, 0.36);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.1);
   padding: 0.45rem 0.7rem;

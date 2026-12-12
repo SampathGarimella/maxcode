@@ -351,7 +351,7 @@ export default function LoginPage() {
                     type="checkbox"
                     checked={keepSignedIn}
                     onChange={(e) => setKeepSignedIn(e.target.checked)}
-                    className="h-4 w-4 rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB]"
+                    className="h-4 w-4 rounded border-slate-300 text-[#695630] focus:ring-[#695630]"
                     data-testid="keep-signed-in"
                   />
                   Keep me signed in for 30 days
@@ -386,7 +386,7 @@ export default function LoginPage() {
                   Don't have an account?{" "}
                   <button
                     onClick={() => setTab("signup")}
-                    className="text-[#2563EB] font-semibold hover:text-[#1D4ED8]"
+                    className="text-[#695630] font-semibold hover:text-[#0A192F]"
                     data-testid="switch-to-signup"
                   >
                     Create one free
@@ -397,7 +397,7 @@ export default function LoginPage() {
                   Already have an account?{" "}
                   <button
                     onClick={() => setTab("signin")}
-                    className="text-[#2563EB] font-semibold hover:text-[#1D4ED8]"
+                    className="text-[#695630] font-semibold hover:text-[#0A192F]"
                     data-testid="switch-to-signin"
                   >
                     Sign in
@@ -447,7 +447,7 @@ export default function LoginPage() {
 
 /* --- local ui bits --- */
 const inputClass =
-  "w-full h-11 rounded-md border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:border-transparent";
+  "w-full h-11 rounded-md border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#695630] focus:border-transparent";
 
 function OAuthButton({ onClick, children, dataTestId, disabled }) {
   return (
@@ -476,7 +476,7 @@ function GoogleGlyph() {
 
 function LinkedInGlyph() {
   return (
-    <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-[#0A66C2] text-white text-[10px] font-bold">
+    <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-[#0A192F] text-white text-[10px] font-bold">
       in
     </span>
   );
@@ -486,7 +486,7 @@ function PortalLink({ to, Icon, title, body }) {
   return (
     <Link
       to={to}
-      className="rounded-xl border border-slate-200 bg-white p-4 text-left hover:border-[#2563EB]/40 hover:shadow-sm transition-all"
+      className="rounded-xl border border-slate-200 bg-white p-4 text-left hover:border-[#695630]/40 hover:shadow-sm transition-all"
     >
       <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-[#EDE3D0] text-[#695630]">
         <Icon className="h-4 w-4" />
