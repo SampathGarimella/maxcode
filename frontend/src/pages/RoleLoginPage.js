@@ -124,7 +124,7 @@ export default function RoleLoginPage({ role = "consultant" }) {
 
   return (
     <div className="min-h-screen bg-[#EDF6EF]">
-      <header className="relative z-[60] border-b border-[#D1E2D6] bg-[#FFFFFF]">
+      <header className="relative z-[60] mx-auto mt-2 w-[calc(100%_-_1rem)] max-w-[92rem] rounded-2xl border border-[#D1E2D6] bg-white sm:w-[calc(100%_-_2rem)]">
         <div className="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
           <Logo />
           <div className="flex items-center gap-4">

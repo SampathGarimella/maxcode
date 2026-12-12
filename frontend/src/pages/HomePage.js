@@ -460,7 +460,7 @@ export default function HomePage() {
       {/* ---- Featured case study ------------------------------------- */}
       <section aria-labelledby="featured-work-title" className="border-b border-[#D1E2D6] bg-[#F4F9F5]">
         <div className="mx-auto grid max-w-7xl gap-8 px-6 py-12 md:px-10 md:py-16 lg:grid-cols-[1.45fr_0.55fr] lg:gap-12">
-          <article className="max-w-2xl border-l border-[#3A9465] pl-5 sm:pl-7" data-testid="case-study-us-saas-platform">
+          <article className="max-w-2xl rounded-2xl border border-[#D1E2D6] bg-white p-5 sm:p-7" data-testid="case-study-us-saas-platform">
             <p className="text-xs font-semibold uppercase tracking-[0.17em] text-[#176440]">Selected work · {CASE_STUDIES[0].client}</p>
             <h2 id="featured-work-title" className="mt-3 font-serif text-3xl font-normal leading-tight text-[#103A2B] sm:text-4xl">
               {CASE_STUDIES[0].result}
@@ -502,7 +502,7 @@ export default function HomePage() {
           </div>
           <div className="mb-5 flex flex-wrap gap-2 text-xs font-semibold text-slate-600">
             {VIDEO_DETAIL_POINTS.map((point) => (
-              <span key={point} className="border border-[#D1E2D6] px-3 py-1.5 text-[#35453E]">
+              <span key={point} className="rounded-full border border-[#D1E2D6] px-3 py-1.5 text-[#35453E]">
                 {point}
               </span>
             ))}
@@ -771,7 +771,7 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="mt-6 flex flex-col gap-3 border border-[#D1E2D6] bg-[#EDF6EF] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-[#D1E2D6] bg-[#EDF6EF] p-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className="text-sm font-semibold text-[#103A2B]">Ready to apply?</div>
               <p className="mt-1 text-xs leading-relaxed text-[#35453E]">
@@ -816,7 +816,7 @@ export default function HomePage() {
                   <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#ACE4BE]">
                     {step.n}
                   </span>
-                  <span className="inline-flex h-9 w-9 items-center justify-center border border-[#75C59A]/40 text-[#ACE4BE]">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#75C59A]/40 text-[#ACE4BE]">
                     <step.Icon className="h-4 w-4" />
                   </span>
                 </div>
