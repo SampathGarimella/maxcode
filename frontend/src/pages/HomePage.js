@@ -371,23 +371,23 @@ export default function HomePage() {
   return (
     <div className="app-shell bg-white">
       {/* ---- Header --------------------------------------------------- */}
-      <header className="sticky top-0 z-40 border-b border-[#DED6C8] bg-[#F8F4EB]/95 md:backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-[#D3B581]/30 bg-[#071323]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 min-h-16 py-2 flex items-center justify-between gap-3">
-          <Logo className="min-w-0" />
-          <nav className="hidden lg:flex items-center gap-6 xl:gap-8 text-sm text-slate-600">
-            <a href="#services" className="link-underline hover:text-slate-900" data-testid="nav-services">
+          <Logo className="min-w-0 [&_.font-heading]:!text-[#F8F4EB]" />
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-8 text-sm text-[#D1D9E5]">
+            <a href="#services" className="transition-colors hover:text-[#E7D3AD] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E7D3AD]" data-testid="nav-services">
               Services
             </a>
-            <a href="#proof" className="link-underline hover:text-slate-900" data-testid="nav-proof">
+            <a href="#proof" className="transition-colors hover:text-[#E7D3AD] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E7D3AD]" data-testid="nav-proof">
               Proof
             </a>
-            <a href="#careers" className="link-underline hover:text-slate-900" data-testid="nav-careers">
+            <a href="#careers" className="transition-colors hover:text-[#E7D3AD] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E7D3AD]" data-testid="nav-careers">
               Careers
             </a>
-            <a href="#how" className="link-underline hover:text-slate-900" data-testid="nav-how">
+            <a href="#how" className="transition-colors hover:text-[#E7D3AD] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E7D3AD]" data-testid="nav-how">
               How it works
             </a>
-            <a href="#contact" className="link-underline hover:text-slate-900" data-testid="nav-contact">
+            <a href="#contact" className="transition-colors hover:text-[#E7D3AD] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E7D3AD]" data-testid="nav-contact">
               Contact
             </a>
           </nav>
@@ -395,7 +395,7 @@ export default function HomePage() {
             <LoginMenu />
             <a
               href="#contact"
-              className="hidden sm:inline-flex h-10 items-center gap-2 rounded-md bg-[#0A192F] px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#0e2445]"
+              className="hidden h-10 items-center gap-2 rounded-sm bg-[#F8F4EB] px-4 text-sm font-semibold text-[#0A192F] transition-colors hover:bg-[#E7D3AD] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E7D3AD] sm:inline-flex"
               data-testid="nav-book-call"
             >
               <span className="hidden md:inline">Book a discovery call</span>
