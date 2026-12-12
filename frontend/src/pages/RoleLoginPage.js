@@ -123,14 +123,14 @@ export default function RoleLoginPage({ role = "consultant" }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F3EEE4]">
-      <header className="relative z-[60] border-b border-[#DED6C8] bg-[#FBFAF7]">
+    <div className="min-h-screen bg-[#EDF6EF]">
+      <header className="relative z-[60] border-b border-[#D1E2D6] bg-[#FFFFFF]">
         <div className="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
           <Logo />
           <div className="flex items-center gap-4">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-sm text-[#695630] hover:text-[#0A192F] font-medium"
+              className="inline-flex items-center gap-2 text-sm text-[#176440] hover:text-[#103A2B] font-medium"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to Home
@@ -141,14 +141,14 @@ export default function RoleLoginPage({ role = "consultant" }) {
       </header>
 
       <main className="max-w-6xl mx-auto px-6 md:px-10 py-10 md:py-16 grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-8 items-start">
-        <section className="rounded-sm bg-[#0A192F] p-8 md:p-10 text-white overflow-hidden relative">
-          <div className="absolute inset-x-0 bottom-0 h-px bg-[#D3B581]/50" />
+        <section className="rounded-2xl bg-[#103A2B] p-8 md:p-10 text-white overflow-hidden relative">
+          <div className="absolute inset-x-0 bottom-0 h-px bg-[#75C59A]/50" />
           <div className="relative">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white/85">
               <Icon className="h-3.5 w-3.5" />
               {config.eyebrow}
             </span>
-            <h1 className="mt-5 font-serif text-4xl font-normal tracking-tight text-[#F8F4EB] md:text-5xl">
+            <h1 className="mt-5 font-serif text-4xl font-normal tracking-tight text-[#F4F9F5] md:text-5xl">
               {config.title}
             </h1>
             <p className="mt-4 text-sm md:text-base text-white/70 leading-relaxed">
@@ -157,16 +157,16 @@ export default function RoleLoginPage({ role = "consultant" }) {
           </div>
         </section>
 
-        <section className="rounded-sm border border-[#DED6C8] bg-[#FBFAF7] p-7 md:p-9 shadow-sm">
-          <h2 className="font-serif text-3xl font-normal tracking-tight text-[#0A192F]">
+        <section className="rounded-2xl border border-[#D1E2D6] bg-[#FFFFFF] p-7 md:p-9 shadow-sm">
+          <h2 className="font-heading text-3xl font-semibold tracking-tight text-[#103A2B]">
             Sign in
           </h2>
           <p className="mt-2 text-sm text-slate-500">
             Use your assigned work credentials to access this portal.
           </p>
-          <p className="mt-3 rounded-sm border border-[#DED6C8] bg-[#F3EEE4] p-3 text-xs leading-relaxed text-slate-600">
+          <p className="mt-3 rounded-2xl border border-[#D1E2D6] bg-[#EDF6EF] p-3 text-xs leading-relaxed text-slate-600">
             Use your invitation email to set your password. Contact{" "}
-            <a href="mailto:hr@saturnmax.com" className="font-semibold text-[#695630] hover:text-[#0A192F]">
+            <a href="mailto:hr@saturnmax.com" className="font-semibold text-[#176440] hover:text-[#103A2B]">
               hr@saturnmax.com
             </a>{" "}
             if you need a new invite or password setup link.
@@ -209,7 +209,7 @@ export default function RoleLoginPage({ role = "consultant" }) {
             <button
               type="submit"
               disabled={busy}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-[#0A192F] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0e2445] transition-colors disabled:opacity-60"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-[#103A2B] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1A503D] transition-colors disabled:opacity-60"
             >
               {busy ? "Signing in..." : `Sign in to ${config.eyebrow.toLowerCase()}`}
             </button>
@@ -236,4 +236,4 @@ export default function RoleLoginPage({ role = "consultant" }) {
 }
 
 const inputClass =
-  "w-full h-11 rounded-md border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#695630] focus:border-transparent";
+  "w-full h-11 rounded-md border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#176440] focus:border-transparent";

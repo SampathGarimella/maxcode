@@ -188,21 +188,21 @@ function SceneTitle({ eyebrow, headline, body, style }) {
 }
 
 const HERO_PALETTE = {
-  navy: "#0A192F",
-  ink: "#0A192F",
-  muted: "#425063",
-  blue: "#695630",
-  blueDark: "#554324",
-  line: "#DED6C8",
-  softBlue: "#EDE3D0",
-  surface: "#F8F4EB",
+  navy: "#103A2B",
+  ink: "#103A2B",
+  muted: "#35453E",
+  blue: "#176440",
+  blueDark: "#114B32",
+  line: "#D1E2D6",
+  softBlue: "#DDEFE2",
+  surface: "#F4F9F5",
 };
 
 function HeroBackdrop() {
   return (
     <AbsoluteFill
       style={{
-        background: "linear-gradient(135deg, #FBFAF7 0%, #F8F4EB 56%, #EDE3D0 100%)",
+        background: "linear-gradient(135deg, #FFFFFF 0%, #F4F9F5 56%, #DDEFE2 100%)",
         overflow: "hidden",
       }}
     >
@@ -214,9 +214,9 @@ function HeroBackdrop() {
         style={{ position: "absolute", right: -230, top: -240, opacity: 0.34 }}
         fill="none"
       >
-        <circle cx="390" cy="320" r="210" stroke="#B19260" />
-        <circle cx="390" cy="320" r="163" stroke="#B19260" />
-        <ellipse cx="390" cy="320" rx="338" ry="106" transform="rotate(-27 390 320)" stroke="#B19260" />
+        <circle cx="390" cy="320" r="210" stroke="#3A9465" />
+        <circle cx="390" cy="320" r="163" stroke="#3A9465" />
+        <ellipse cx="390" cy="320" rx="338" ry="106" transform="rotate(-27 390 320)" stroke="#3A9465" />
       </svg>
     </AbsoluteFill>
   );
@@ -245,7 +245,7 @@ function StoryProgress({ activeIndex }) {
             style={{
               borderRadius: 999,
               padding: "11px 14px",
-              background: active ? HERO_PALETTE.navy : complete ? "rgba(177,146,96,0.14)" : "rgba(251,250,247,0.74)",
+              background: active ? HERO_PALETTE.navy : complete ? "rgba(58, 148, 101,0.14)" : "rgba(251,250,247,0.74)",
               border: `1px solid ${active ? HERO_PALETTE.navy : HERO_PALETTE.line}`,
               color: active ? HERO_PALETTE.surface : complete ? HERO_PALETTE.blueDark : HERO_PALETTE.muted,
               fontSize: 15,
@@ -319,7 +319,7 @@ function SceneCopy({ scene, progress }) {
           display: "inline-flex",
           borderRadius: 999,
           padding: "12px 18px",
-          background: "rgba(177,146,96,0.1)",
+          background: "rgba(58, 148, 101,0.1)",
           color: HERO_PALETTE.blue,
           fontSize: 21,
           fontWeight: 900,
@@ -450,7 +450,7 @@ function StoryPanel({ scene, activeIndex, localFrame, progress }) {
             style={{
               height: 8,
               borderRadius: 999,
-              background: index <= activeIndex ? "#B19260" : "#DED6C8",
+              background: index <= activeIndex ? "#3A9465" : "#D1E2D6",
               opacity: index === activeIndex ? 1 : 0.55,
             }}
           />
@@ -479,7 +479,7 @@ function DemandVisual({ scene, localFrame }) {
                 boxShadow: "0 18px 48px rgba(15,23,42,0.12)",
               }}
             >
-              <div style={{ color: index === 0 ? "#E7D3AD" : HERO_PALETTE.blue, fontSize: 16, fontWeight: 950, letterSpacing: 1.4 }}>
+              <div style={{ color: index === 0 ? "#ACE4BE" : HERO_PALETTE.blue, fontSize: 16, fontWeight: 950, letterSpacing: 1.4 }}>
                 SIGNAL 0{index + 1}
               </div>
               <div style={{ marginTop: 8, fontSize: 28, lineHeight: 1.05, fontWeight: 950 }}>{item}</div>
@@ -503,7 +503,7 @@ function DemandVisual({ scene, localFrame }) {
           lineHeight: 1.05,
           fontWeight: 950,
           textAlign: "center",
-          boxShadow: "0 30px 90px rgba(177,146,96,0.32)",
+          boxShadow: "0 30px 90px rgba(58, 148, 101,0.32)",
           transform: `scale(${0.94 + appear(localFrame, 42, 22) * 0.06})`,
         }}
       >
@@ -549,12 +549,12 @@ function ScopeVisual({ scene, localFrame }) {
           boxShadow: "0 26px 72px rgba(10,25,47,0.24)",
         }}
       >
-        <div style={{ color: "#E7D3AD", fontSize: 18, fontWeight: 950, letterSpacing: 2 }}>DISCOVERY CALL</div>
+        <div style={{ color: "#ACE4BE", fontSize: 18, fontWeight: 950, letterSpacing: 2 }}>DISCOVERY CALL</div>
         <div style={{ marginTop: 18, fontSize: 56, lineHeight: 0.95, fontWeight: 950 }}>48 HR pilot brief</div>
         <div style={{ marginTop: 24, display: "grid", gap: 15 }}>
           {scene.visualItems.map((item, index) => (
             <div key={item} style={{ display: "flex", alignItems: "center", gap: 12, opacity: appear(localFrame, 32 + index * 16, 14) }}>
-              <span style={{ width: 14, height: 14, borderRadius: 4, background: "#E7D3AD" }} />
+              <span style={{ width: 14, height: 14, borderRadius: 4, background: "#ACE4BE" }} />
               <span style={{ fontSize: 24, fontWeight: 850 }}>{item}</span>
             </div>
           ))}
@@ -614,8 +614,8 @@ function TeamVisual({ scene, localFrame }) {
                   width: 64,
                   height: 64,
                   borderRadius: 20,
-                  background: index === 1 ? "rgba(231,211,173,0.18)" : HERO_PALETTE.softBlue,
-                  color: index === 1 ? "#E7D3AD" : HERO_PALETTE.blue,
+                  background: index === 1 ? "rgba(172, 228, 190,0.18)" : HERO_PALETTE.softBlue,
+                  color: index === 1 ? "#ACE4BE" : HERO_PALETTE.blue,
                   display: "grid",
                   placeItems: "center",
                   fontSize: 28,
@@ -670,18 +670,18 @@ function RhythmVisual({ scene, localFrame }) {
               }}
             >
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                <div style={{ color: index === 2 ? "#E7D3AD" : HERO_PALETTE.blue, fontSize: 17, fontWeight: 950, letterSpacing: 1.6 }}>
+                <div style={{ color: index === 2 ? "#ACE4BE" : HERO_PALETTE.blue, fontSize: 17, fontWeight: 950, letterSpacing: 1.6 }}>
                   WEEKLY RHYTHM
                 </div>
                 <div style={{ color: index === 2 ? HERO_PALETTE.surface : HERO_PALETTE.ink, fontSize: 25, fontWeight: 950 }}>{item}</div>
               </div>
-              <div style={{ marginTop: 18, height: 12, borderRadius: 999, background: index === 2 ? "rgba(251,250,247,0.18)" : "#EDE3D0" }}>
+              <div style={{ marginTop: 18, height: 12, borderRadius: 999, background: index === 2 ? "rgba(251,250,247,0.18)" : "#DDEFE2" }}>
                 <div
                   style={{
                     height: "100%",
                     width: `${width}%`,
                     borderRadius: 999,
-                    background: index === 2 ? "#E7D3AD" : HERO_PALETTE.blue,
+                    background: index === 2 ? "#ACE4BE" : HERO_PALETTE.blue,
                     transform: `scaleX(${appear(localFrame, 46 + index * 18, 28)})`,
                     transformOrigin: "left",
                   }}
@@ -716,7 +716,7 @@ function ScaleVisual({ scene, localFrame }) {
                   height: heights[index] * itemProgress,
                   borderRadius: "26px 26px 12px 12px",
                   background: index === 2 ? HERO_PALETTE.navy : HERO_PALETTE.blue,
-                  boxShadow: "0 22px 58px rgba(177,146,96,0.22)",
+                  boxShadow: "0 22px 58px rgba(58, 148, 101,0.22)",
                   display: "flex",
                   alignItems: "end",
                   overflow: "hidden",
@@ -747,7 +747,7 @@ function ScaleVisual({ scene, localFrame }) {
         }}
       >
         <div>
-          <div style={{ color: "#E7D3AD", fontSize: 18, fontWeight: 950, letterSpacing: 2 }}>NEXT STEP</div>
+          <div style={{ color: "#ACE4BE", fontSize: 18, fontWeight: 950, letterSpacing: 2 }}>NEXT STEP</div>
           <div style={{ marginTop: 8, fontSize: 32, fontWeight: 950 }}>Start with a scoped pilot</div>
         </div>
         <div style={{ borderRadius: 999, background: HERO_PALETTE.surface, color: HERO_PALETTE.navy, padding: "16px 22px", fontSize: 22, fontWeight: 950 }}>

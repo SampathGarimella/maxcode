@@ -162,11 +162,11 @@
   place-items: center;
   gap: 1rem;
   padding: clamp(1.5rem, 4vw, 3rem);
-  color: #f8f4eb;
+  color: #F4F9F5;
   text-align: center;
   background:
-    radial-gradient(circle at 20% 15%, rgba(177, 146, 96, 0.22), transparent 32%),
-    linear-gradient(135deg, #0a192f 0%, #102139 48%, #162a43 100%);
+    radial-gradient(circle at 20% 15%, rgba(58, 148, 101, 0.22), transparent 32%),
+    linear-gradient(135deg, #103A2B 0%, #133F30 48%, #17523D 100%);
 }
 
 .hero-video-fallback__kicker {
@@ -174,7 +174,7 @@
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #e7d3ad;
+  color: #ACE4BE;
 }
 
 .hero-video-fallback__title {
@@ -193,7 +193,7 @@
 }
 
 .hero-video-fallback__grid span {
-  border: 1px solid rgba(231, 211, 173, 0.36);
+  border: 1px solid rgba(172, 228, 190, 0.36);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.1);
   padding: 0.45rem 0.7rem;

@@ -189,14 +189,14 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F3EEE4]">
-      <header className="border-b border-[#DED6C8] bg-[#FBFAF7]">
+    <div className="min-h-screen flex flex-col bg-[#EDF6EF]">
+      <header className="border-b border-[#D1E2D6] bg-[#FFFFFF]">
         <div className="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
           <Logo />
           <div className="flex items-center gap-4">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-sm text-[#695630] hover:text-[#0A192F] font-medium"
+              className="inline-flex items-center gap-2 text-sm text-[#176440] hover:text-[#103A2B] font-medium"
               data-testid="back-to-home"
             >
               <ArrowLeft className="h-4 w-4" />
@@ -209,7 +209,7 @@ export default function LoginPage() {
 
       <main className="flex-1 flex items-start justify-center px-6 py-10 md:py-16">
         <div className="w-full max-w-md">
-          <div className="grid grid-cols-2 p-1 border border-[#DED6C8] bg-[#EDE3D0] rounded-sm mb-6" role="tablist">
+          <div className="grid grid-cols-2 p-1 border border-[#D1E2D6] bg-[#DDEFE2] rounded-sm mb-6" role="tablist">
             {TABS.map((t) => (
               <button
                 key={t.id}
@@ -227,10 +227,10 @@ export default function LoginPage() {
             ))}
           </div>
 
-          <div className="border border-[#DED6C8] bg-[#FBFAF7] rounded-sm shadow-sm p-7 md:p-9">
+          <div className="border border-[#D1E2D6] bg-white rounded-2xl shadow-sm p-7 md:p-9">
             {tab === "signin" ? (
               <>
-                <h1 className="font-serif text-3xl font-normal tracking-tight text-[#0A192F] md:text-4xl">
+                <h1 className="font-heading text-3xl font-semibold tracking-tight text-[#103A2B] md:text-4xl">
                   Welcome back
                 </h1>
                 <p className="mt-2 text-sm text-slate-500">
@@ -239,7 +239,7 @@ export default function LoginPage() {
               </>
             ) : (
               <>
-                <h1 className="font-serif text-3xl font-normal tracking-tight text-[#0A192F] md:text-4xl">
+                <h1 className="font-heading text-3xl font-semibold tracking-tight text-[#103A2B] md:text-4xl">
                   Create your account
                 </h1>
                 <p className="mt-2 text-sm text-slate-500">
@@ -333,7 +333,7 @@ export default function LoginPage() {
                     <button
                       type="button"
                       onClick={handleForgot}
-                      className="text-sm text-[#695630] hover:text-[#0A192F] font-medium"
+                      className="text-sm text-[#176440] hover:text-[#103A2B] font-medium"
                       data-testid="forgot-password"
                     >
                       Forgot password?
@@ -351,7 +351,7 @@ export default function LoginPage() {
                     type="checkbox"
                     checked={keepSignedIn}
                     onChange={(e) => setKeepSignedIn(e.target.checked)}
-                    className="h-4 w-4 rounded border-slate-300 text-[#695630] focus:ring-[#695630]"
+                    className="h-4 w-4 rounded border-slate-300 text-[#176440] focus:ring-[#176440]"
                     data-testid="keep-signed-in"
                   />
                   Keep me signed in for 30 days
@@ -359,7 +359,7 @@ export default function LoginPage() {
               )}
 
               {tab === "signup" && (
-                <p className="rounded-sm border border-[#DED6C8] bg-[#F3EEE4] p-3 text-xs leading-relaxed text-slate-600">
+                <p className="rounded-2xl border border-[#D1E2D6] bg-[#EDF6EF] p-3 text-xs leading-relaxed text-slate-600">
                   By creating a candidate account, you agree that SaturnMax Technologies may use your submitted profile, resume, application, and contact details for hiring, consulting, and communication purposes.
                 </p>
               )}
@@ -367,7 +367,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-[#0A192F] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0e2445] transition-colors disabled:opacity-60"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-[#103A2B] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1A503D] transition-colors disabled:opacity-60"
                 data-testid={tab === "signin" ? "signin-submit" : "signup-submit"}
               >
                 {busy
@@ -386,7 +386,7 @@ export default function LoginPage() {
                   Don't have an account?{" "}
                   <button
                     onClick={() => setTab("signup")}
-                    className="text-[#695630] font-semibold hover:text-[#0A192F]"
+                    className="text-[#176440] font-semibold hover:text-[#103A2B]"
                     data-testid="switch-to-signup"
                   >
                     Create one free
@@ -397,7 +397,7 @@ export default function LoginPage() {
                   Already have an account?{" "}
                   <button
                     onClick={() => setTab("signin")}
-                    className="text-[#695630] font-semibold hover:text-[#0A192F]"
+                    className="text-[#176440] font-semibold hover:text-[#103A2B]"
                     data-testid="switch-to-signin"
                   >
                     Sign in
@@ -447,7 +447,7 @@ export default function LoginPage() {
 
 /* --- local ui bits --- */
 const inputClass =
-  "w-full h-11 rounded-md border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#695630] focus:border-transparent";
+  "w-full h-11 rounded-md border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#176440] focus:border-transparent";
 
 function OAuthButton({ onClick, children, dataTestId, disabled }) {
   return (
@@ -476,7 +476,7 @@ function GoogleGlyph() {
 
 function LinkedInGlyph() {
   return (
-    <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-[#0A192F] text-white text-[10px] font-bold">
+    <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-[#103A2B] text-white text-[10px] font-bold">
       in
     </span>
   );
@@ -486,9 +486,9 @@ function PortalLink({ to, Icon, title, body }) {
   return (
     <Link
       to={to}
-      className="rounded-xl border border-slate-200 bg-white p-4 text-left hover:border-[#695630]/40 hover:shadow-sm transition-all"
+      className="rounded-xl border border-slate-200 bg-white p-4 text-left hover:border-[#176440]/40 hover:shadow-sm transition-all"
     >
-      <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-[#EDE3D0] text-[#695630]">
+      <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-[#DDEFE2] text-[#176440]">
         <Icon className="h-4 w-4" />
       </span>
       <div className="mt-3 text-sm font-semibold text-slate-900">{title}</div>
