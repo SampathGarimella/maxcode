@@ -371,7 +371,7 @@ export default function HomePage() {
   return (
     <div className="app-shell bg-white">
       {/* ---- Header --------------------------------------------------- */}
-      <header className="sticky top-0 z-40 bg-white/95 border-b border-slate-200 md:bg-white/85 md:backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-[#DED6C8] bg-[#F8F4EB]/95 md:backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 min-h-16 py-2 flex items-center justify-between gap-3">
           <Logo className="min-w-0" />
           <nav className="hidden lg:flex items-center gap-6 xl:gap-8 text-sm text-slate-600">
@@ -398,7 +398,7 @@ export default function HomePage() {
               className="hidden sm:inline-flex h-10 items-center gap-2 rounded-md bg-[#0A192F] px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#0e2445]"
               data-testid="nav-book-call"
             >
-              <span className="hidden md:inline">Book a free call</span>
+              <span className="hidden md:inline">Book a discovery call</span>
               <span className="md:hidden">Contact</span>
               <ArrowRight className="h-4 w-4" />
             </a>
@@ -407,90 +407,100 @@ export default function HomePage() {
       </header>
 
       {/* ---- Hero ----------------------------------------------------- */}
-      <section className="motion-hero relative overflow-hidden">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(60%_60%_at_50%_0%,#EEF4FF_0%,#FFFFFF_60%)]" />
-        <div className="max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-28">
-          <div className="stagger text-center max-w-4xl mx-auto">
-            <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
-              <Sparkles className="h-3.5 w-3.5" />
-              IT consulting and contract staffing
-            </span>
-            <h1 className="mt-6 font-heading text-5xl md:text-7xl font-bold tracking-tighter leading-[1.02] text-slate-900">
-              World-class tech teams for{" "}
-              <span className="text-[#2563EB]">US businesses</span>
-            </h1>
-            <p className="mt-6 text-lg md:text-xl text-slate-600 leading-relaxed">
-              Dedicated dev squads, AI automation, and vetted consultants on
-              contract, delivered with a cost-efficient global operating model.
-            </p>
-            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <a
-                href="#contact"
-                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-[#2563EB] px-6 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1D4ED8] sm:w-auto"
-                data-testid="hero-discovery-cta"
-              >
-                Start a free discovery call
-                <ArrowRight className="h-4 w-4" />
-              </a>
-              <a
-                href="#careers"
-                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-6 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-50 sm:w-auto"
-                data-testid="hero-view-positions"
-              >
-                View open positions
-              </a>
+      <section aria-labelledby="saturnmax-hero-title" className="overflow-hidden bg-[#0A192F] text-[#F8F4EB]">
+        <div className="mx-auto max-w-7xl px-6 md:px-10">
+          <div className="grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16 lg:py-24">
+            <div className="max-w-2xl">
+              <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.19em] text-[#E7D3AD]">
+                <span aria-hidden="true" className="h-px w-8 bg-[#D3B581]" />
+                IT consulting and contract staffing
+              </p>
+              <h1 id="saturnmax-hero-title" className="mt-6 font-serif text-[clamp(2.75rem,6vw,5.25rem)] font-normal leading-[1.02] tracking-[-0.04em] text-[#F8F4EB]">
+                Senior engineering teams for US businesses.
+              </h1>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-[#D1D9E5] sm:text-lg">
+                Dedicated dev squads, AI automation, and vetted consultants on
+                contract, with US working-hours overlap and weekly demos.
+              </p>
+              <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+                <a
+                  href="#contact"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-sm bg-[#F8F4EB] px-6 py-3 text-sm font-semibold text-[#0A192F] transition-colors hover:bg-[#E7D3AD] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E7D3AD] sm:w-auto"
+                  data-testid="hero-discovery-cta"
+                >
+                  Book a discovery call
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </a>
+                <a
+                  href="#services"
+                  className="inline-flex min-h-11 items-center text-sm font-semibold text-[#E7D3AD] underline decoration-[#D3B581]/50 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E7D3AD]"
+                >
+                  Explore our services
+                </a>
+                <a
+                  href="#careers"
+                  className="inline-flex min-h-11 items-center text-sm text-[#D1D9E5] underline decoration-[#D1D9E5]/40 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E7D3AD]"
+                  data-testid="hero-view-positions"
+                >
+                  View open positions
+                </a>
+              </div>
             </div>
 
+            <div aria-hidden="true" className="pointer-events-none hidden lg:block">
+              <svg className="mx-auto h-auto w-full max-w-[28rem]" viewBox="0 0 440 360" fill="none">
+                <circle cx="220" cy="180" r="135" stroke="#F8F4EB" strokeOpacity=".13" />
+                <circle cx="220" cy="180" r="99" stroke="#F8F4EB" strokeOpacity=".21" />
+                <circle cx="220" cy="180" r="63" fill="#162A43" stroke="#D3B581" strokeOpacity=".58" />
+                <path d="M58 180H382M220 34V326" stroke="#F8F4EB" strokeOpacity=".14" strokeDasharray="3 8" />
+                <ellipse cx="220" cy="180" rx="184" ry="60" transform="rotate(-27 220 180)" stroke="#D3B581" />
+                <ellipse cx="220" cy="180" rx="147" ry="44" transform="rotate(31 220 180)" stroke="#F8F4EB" strokeOpacity=".29" />
+                <circle cx="357" cy="89" r="5" fill="#E7D3AD" />
+                <circle cx="111" cy="250" r="3" fill="#E7D3AD" fillOpacity=".78" />
+              </svg>
+            </div>
           </div>
 
-          <div
-            className="motion-pipeline mt-14 rounded-2xl border border-slate-200 bg-white/85 p-3 shadow-sm backdrop-blur sm:p-4 md:p-5"
-            aria-label="SaturnMax delivery pipeline"
-            data-motion
-          >
-            <div className="pipeline-track" />
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3 md:grid-cols-4">
+          <div className="border-t border-[#F8F4EB]/20 pb-11 pt-6 md:pb-12" aria-label="SaturnMax delivery pipeline">
+            <ol className="grid grid-cols-2 gap-x-5 gap-y-5 md:grid-cols-4">
               {DELIVERY_SIGNAL.map((item, index) => (
-                <div
-                  key={item.label}
-                  className="pipeline-step rounded-xl border border-slate-200 bg-white p-3.5 sm:p-4"
-                  style={{ "--motion-index": index }}
-                >
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#2563EB]">
-                    <span className="pipeline-node" />
+                <li key={item.label} className="border-l border-[#F8F4EB]/20 pl-3 sm:pl-5">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#E7D3AD]">
+                    <span aria-hidden="true" className="mr-2 opacity-70">0{index + 1}</span>
                     {item.label}
                   </div>
-                  <div className="mt-2 text-sm font-semibold text-slate-900">{item.detail}</div>
-                </div>
+                  <div className="mt-2 text-sm text-[#F8F4EB]">{item.detail}</div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
+        </div>
+      </section>
 
-          {/* metric strip */}
-          <div
-            className="motion-reveal mt-16 grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"
-            data-testid="hero-metrics"
-            data-motion
-          >
+      {/* ---- Featured case study ------------------------------------- */}
+      <section aria-labelledby="featured-work-title" className="border-b border-[#DED6C8] bg-[#F8F4EB]">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 py-12 md:px-10 md:py-16 lg:grid-cols-[1.45fr_0.55fr] lg:gap-12">
+          <article className="max-w-2xl border-l border-[#B19260] pl-5 sm:pl-7" data-testid="case-study-us-saas-platform">
+            <p className="text-xs font-semibold uppercase tracking-[0.17em] text-[#695630]">Selected work · {CASE_STUDIES[0].client}</p>
+            <h2 id="featured-work-title" className="mt-3 font-serif text-3xl font-normal leading-tight text-[#0A192F] sm:text-4xl">
+              {CASE_STUDIES[0].result}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#425063] sm:text-base">{CASE_STUDIES[0].detail}</p>
+            <a href="#proof" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0A192F] underline underline-offset-4 hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#695630]">
+              See more client work <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </a>
+          </article>
+          <dl data-testid="hero-metrics" className="grid grid-cols-2 gap-4 border-t border-[#DED6C8] pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-2">
             {[
               { v: "48 HR", l: "Pilot kickoff" },
               { v: "3X", l: "Cost leverage" },
-            ].map((m, i) => (
-              <div
-                key={m.l}
-                className={`p-6 md:p-8 text-center ${
-                  i === 0 ? "sm:border-r sm:border-slate-200" : ""
-                } ${i === 0 ? "border-b sm:border-b-0 border-slate-200" : ""}`}
-              >
-                <div
-                  className="font-heading text-3xl md:text-4xl font-bold tracking-tight text-slate-900"
-                >
-                  {m.v}
-                </div>
-                <div className="mt-1 text-xs text-slate-500">{m.l}</div>
+            ].map(({ v, l }) => (
+              <div key={l} className="flex flex-col">
+                <dt className="order-2 mt-2 text-sm text-[#425063]">{l}</dt>
+                <dd className="order-1 font-serif text-3xl leading-none text-[#0A192F]">{v}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
@@ -507,7 +517,7 @@ export default function HomePage() {
               </h2>
             </div>
             <p className="text-sm md:text-base text-slate-600 leading-relaxed">
-              A silent five-part explainer that shows the buyer journey: pressure, scope, team match, delivery rhythm, and scale.
+              Watch how we scope a pilot, match your team, and deliver with weekly demos before you scale.
             </p>
           </div>
           <div className="mb-5 flex flex-wrap gap-2 text-xs font-semibold text-slate-600">
@@ -626,7 +636,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className="grid grid-cols-1 gap-4">
-              {CASE_STUDIES.map((item) => (
+              {CASE_STUDIES.slice(1).map((item) => (
                 <article
                   key={item.client}
                   className="rounded-lg border border-slate-200 bg-white p-6 hover:border-[#2563EB]/30 hover:shadow-md transition-all"
