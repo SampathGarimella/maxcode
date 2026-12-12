@@ -56,7 +56,7 @@ export const HERO_STORY_SCENES = [
     visualTitle: "Demand signals",
     visualSubtitle: "From signal to delivery path",
     visualItems: ["Hiring delay", "AI backlog", "Cloud and data roadmap"],
-    proof: ["48 HR pilot kickoff", "3X cost leverage", "20+ consultants placed"],
+    proof: ["48 HR pilot kickoff", "3X cost leverage"],
   },
   {
     id: "scope",
@@ -112,10 +112,6 @@ export const HERO_METRICS = [
   {
     metric: "3X",
     label: "Cost leverage",
-  },
-  {
-    metric: "20+",
-    label: "Consultants placed",
   },
 ];
 
