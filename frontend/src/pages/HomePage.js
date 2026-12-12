@@ -198,6 +198,7 @@ function tagClass(tag) {
 export default function HomePage() {
   const navigate = useNavigate();
   const { user } = useAuth();
+  const [navScrolled, setNavScrolled] = useState(false);
   const heroPlayerRef = useRef(null);
   const heroVideoShellRef = useRef(null);
   const [jobs, setJobs] = useState([]);
@@ -213,6 +214,13 @@ export default function HomePage() {
   });
   const [contactLoading, setContactLoading] = useState(false);
   const [contactSubmitted, setContactSubmitted] = useState(false);
+
+  useEffect(() => {
+    const syncNav = () => setNavScrolled(window.scrollY > 16);
+    syncNav();
+    window.addEventListener("scroll", syncNav, { passive: true });
+    return () => window.removeEventListener("scroll", syncNav);
+  }, []);
 
   useEffect(() => {
     fetchJobs()
@@ -371,7 +379,15 @@ export default function HomePage() {
   return (
     <div className="app-shell bg-white">
       {/* ---- Header --------------------------------------------------- */}
-      <header className="sticky top-0 z-40 border-b border-[#D3B581]/30 bg-[#071323]">
+      <header
+        data-testid="public-navigation"
+        data-scrolled={navScrolled}
+        className={`sticky top-0 z-40 border-b border-[#D3B581]/30 motion-safe:transition-[background-color,box-shadow] motion-safe:duration-200 ${
+          navScrolled
+            ? "bg-[#071323] shadow-[0_8px_24px_rgba(7,19,35,0.18)] supports-[backdrop-filter]:bg-[#071323]/80 supports-[backdrop-filter]:backdrop-blur-lg"
+            : "bg-[#071323]"
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 min-h-16 py-2 flex items-center justify-between gap-3">
           <Logo className="min-w-0 [&_.font-heading]:!text-[#F8F4EB]" />
           <nav className="hidden lg:flex items-center gap-6 xl:gap-8 text-sm text-[#D1D9E5]">
@@ -411,8 +427,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-6 md:px-10">
           <div className="grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16 lg:py-24">
             <div className="max-w-2xl">
-              <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.19em] text-[#E7D3AD]">
-                <span aria-hidden="true" className="h-px w-8 bg-[#D3B581]" />
+              <p className="text-xs font-semibold uppercase tracking-[0.19em] text-[#E7D3AD]">
                 IT consulting and contract staffing
               </p>
               <h1 id="saturnmax-hero-title" className="mt-6 font-serif text-[clamp(2.75rem,6vw,5.25rem)] font-normal leading-[1.02] tracking-[-0.04em] text-[#F8F4EB]">
