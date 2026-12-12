@@ -488,7 +488,7 @@ function PortalLink({ to, Icon, title, body }) {
       to={to}
       className="rounded-xl border border-slate-200 bg-white p-4 text-left hover:border-[#2563EB]/40 hover:shadow-sm transition-all"
     >
-      <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-[#2563EB]/10 text-[#2563EB]">
+      <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-[#EDE3D0] text-[#695630]">
         <Icon className="h-4 w-4" />
       </span>
       <div className="mt-3 text-sm font-semibold text-slate-900">{title}</div>

@@ -1080,7 +1080,7 @@ function Field({ label, children, className = "" }) {
 
 function InfoRow({ Icon, label, value, href }) {
   const valueNode = href ? (
-    <a href={href} target="_blank" rel="noreferrer" className="hover:text-[#2563EB]">
+    <a href={href} target="_blank" rel="noreferrer" className="hover:text-[#695630]">
       {value}
     </a>
   ) : (
@@ -1089,7 +1089,7 @@ function InfoRow({ Icon, label, value, href }) {
 
   return (
     <div className="flex items-start gap-3">
-      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#2563EB]/10 text-[#2563EB]">
+      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#EDE3D0] text-[#695630]">
         <Icon className="h-4 w-4" />
       </span>
       <div className="min-w-0">

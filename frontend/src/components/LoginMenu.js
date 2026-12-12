@@ -93,9 +93,9 @@ export default function LoginMenu() {
         data-testid="top-login-menu-button"
       >
         {user ? (
-          <UserRound className="h-4 w-4 text-[#2563EB]" />
+          <UserRound className="h-4 w-4 text-[#695630]" />
         ) : (
-          <LogIn className="h-4 w-4 text-[#2563EB]" />
+          <LogIn className="h-4 w-4 text-[#695630]" />
         )}
         <span>{user ? "Logged in" : "Login"}</span>
         <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} />
@@ -122,7 +122,7 @@ export default function LoginMenu() {
                   role="menuitem"
                   onClick={() => setOpen(false)}
                 >
-                  <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#2563EB]/10 text-[#2563EB]">
+                  <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#EDE3D0] text-[#695630]">
                     <UserCog className="h-4 w-4" />
                   </span>
                   <span className="min-w-0">
@@ -140,7 +140,7 @@ export default function LoginMenu() {
                   role="menuitem"
                   onClick={() => setOpen(false)}
                 >
-                  <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#2563EB]/10 text-[#2563EB]">
+                  <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#EDE3D0] text-[#695630]">
                     <UserRound className="h-4 w-4" />
                   </span>
                   <span className="min-w-0">
@@ -158,7 +158,7 @@ export default function LoginMenu() {
                   role="menuitem"
                   onClick={() => setOpen(false)}
                 >
-                  <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#2563EB]/10 text-[#2563EB]">
+                  <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#EDE3D0] text-[#695630]">
                     <Home className="h-4 w-4" />
                   </span>
                   <span className="min-w-0">
@@ -176,7 +176,7 @@ export default function LoginMenu() {
                   role="menuitem"
                   onClick={() => setOpen(false)}
                 >
-                  <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#2563EB]/10 text-[#2563EB]">
+                  <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#EDE3D0] text-[#695630]">
                     <UserRound className="h-4 w-4" />
                   </span>
                   <span className="min-w-0">
@@ -200,7 +200,7 @@ export default function LoginMenu() {
                   onClick={() => setOpen(false)}
                   data-testid={`login-menu-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
                 >
-                  <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#2563EB]/10 text-[#2563EB]">
+                  <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#EDE3D0] text-[#695630]">
                     <Icon className="h-4 w-4" />
                   </span>
                   <span className="min-w-0">
