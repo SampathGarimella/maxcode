@@ -189,14 +189,14 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-[#F1F5FF] via-white to-white">
-      <header className="border-b border-slate-200 bg-white/70 backdrop-blur-xl">
+    <div className="min-h-screen flex flex-col bg-[#F3EEE4]">
+      <header className="border-b border-[#DED6C8] bg-[#FBFAF7]">
         <div className="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
           <Logo />
           <div className="flex items-center gap-4">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-sm text-[#2563EB] hover:text-[#1D4ED8] font-medium"
+              className="inline-flex items-center gap-2 text-sm text-[#695630] hover:text-[#0A192F] font-medium"
               data-testid="back-to-home"
             >
               <ArrowLeft className="h-4 w-4" />
@@ -209,7 +209,7 @@ export default function LoginPage() {
 
       <main className="flex-1 flex items-start justify-center px-6 py-10 md:py-16">
         <div className="w-full max-w-md">
-          <div className="grid grid-cols-2 p-1 bg-slate-100 rounded-lg mb-6" role="tablist">
+          <div className="grid grid-cols-2 p-1 border border-[#DED6C8] bg-[#EDE3D0] rounded-sm mb-6" role="tablist">
             {TABS.map((t) => (
               <button
                 key={t.id}
@@ -227,10 +227,10 @@ export default function LoginPage() {
             ))}
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl shadow-sm p-7 md:p-9">
+          <div className="border border-[#DED6C8] bg-[#FBFAF7] rounded-sm shadow-sm p-7 md:p-9">
             {tab === "signin" ? (
               <>
-                <h1 className="font-heading text-2xl md:text-3xl font-semibold tracking-tight text-slate-900">
+                <h1 className="font-serif text-3xl font-normal tracking-tight text-[#0A192F] md:text-4xl">
                   Welcome back
                 </h1>
                 <p className="mt-2 text-sm text-slate-500">
@@ -239,7 +239,7 @@ export default function LoginPage() {
               </>
             ) : (
               <>
-                <h1 className="font-heading text-2xl md:text-3xl font-semibold tracking-tight text-slate-900">
+                <h1 className="font-serif text-3xl font-normal tracking-tight text-[#0A192F] md:text-4xl">
                   Create your account
                 </h1>
                 <p className="mt-2 text-sm text-slate-500">
@@ -333,7 +333,7 @@ export default function LoginPage() {
                     <button
                       type="button"
                       onClick={handleForgot}
-                      className="text-sm text-[#2563EB] hover:text-[#1D4ED8] font-medium"
+                      className="text-sm text-[#695630] hover:text-[#0A192F] font-medium"
                       data-testid="forgot-password"
                     >
                       Forgot password?
@@ -359,7 +359,7 @@ export default function LoginPage() {
               )}
 
               {tab === "signup" && (
-                <p className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-600">
+                <p className="rounded-sm border border-[#DED6C8] bg-[#F3EEE4] p-3 text-xs leading-relaxed text-slate-600">
                   By creating a candidate account, you agree that SaturnMax Technologies may use your submitted profile, resume, application, and contact details for hiring, consulting, and communication purposes.
                 </p>
               )}

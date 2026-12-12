@@ -123,14 +123,14 @@ export default function RoleLoginPage({ role = "consultant" }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
-      <header className="relative z-[60] border-b border-slate-200 bg-white/80 backdrop-blur-xl">
+    <div className="min-h-screen bg-[#F3EEE4]">
+      <header className="relative z-[60] border-b border-[#DED6C8] bg-[#FBFAF7]">
         <div className="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
           <Logo />
           <div className="flex items-center gap-4">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-sm text-[#2563EB] hover:text-[#1D4ED8] font-medium"
+              className="inline-flex items-center gap-2 text-sm text-[#695630] hover:text-[#0A192F] font-medium"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to Home
@@ -141,14 +141,14 @@ export default function RoleLoginPage({ role = "consultant" }) {
       </header>
 
       <main className="max-w-6xl mx-auto px-6 md:px-10 py-10 md:py-16 grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-8 items-start">
-        <section className="rounded-2xl bg-[#0A192F] p-8 md:p-10 text-white overflow-hidden relative">
-          <div className="absolute inset-x-0 bottom-0 h-28 bg-[#2563EB]/20" />
+        <section className="rounded-sm bg-[#0A192F] p-8 md:p-10 text-white overflow-hidden relative">
+          <div className="absolute inset-x-0 bottom-0 h-px bg-[#D3B581]/50" />
           <div className="relative">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white/85">
               <Icon className="h-3.5 w-3.5" />
               {config.eyebrow}
             </span>
-            <h1 className="mt-5 font-heading text-4xl md:text-5xl font-semibold tracking-tight text-white">
+            <h1 className="mt-5 font-serif text-4xl font-normal tracking-tight text-[#F8F4EB] md:text-5xl">
               {config.title}
             </h1>
             <p className="mt-4 text-sm md:text-base text-white/70 leading-relaxed">
@@ -157,16 +157,16 @@ export default function RoleLoginPage({ role = "consultant" }) {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-7 md:p-9 shadow-sm">
-          <h2 className="font-heading text-2xl font-semibold tracking-tight text-slate-900">
+        <section className="rounded-sm border border-[#DED6C8] bg-[#FBFAF7] p-7 md:p-9 shadow-sm">
+          <h2 className="font-serif text-3xl font-normal tracking-tight text-[#0A192F]">
             Sign in
           </h2>
           <p className="mt-2 text-sm text-slate-500">
             Use your assigned work credentials to access this portal.
           </p>
-          <p className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-600">
+          <p className="mt-3 rounded-sm border border-[#DED6C8] bg-[#F3EEE4] p-3 text-xs leading-relaxed text-slate-600">
             Use your invitation email to set your password. Contact{" "}
-            <a href="mailto:hr@saturnmax.com" className="font-semibold text-[#2563EB] hover:text-[#1D4ED8]">
+            <a href="mailto:hr@saturnmax.com" className="font-semibold text-[#695630] hover:text-[#0A192F]">
               hr@saturnmax.com
             </a>{" "}
             if you need a new invite or password setup link.

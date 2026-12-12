@@ -505,14 +505,14 @@ export default function HomePage() {
       </section>
 
       {/* ---- Remotion explainer -------------------------------------- */}
-      <section className="py-16 md:py-24 bg-white border-y border-slate-200">
+      <section className="bg-[#FBFAF7] py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-6 md:px-10">
           <div className="mb-8 grid grid-cols-1 gap-5 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
             <div>
-              <div className="text-xs tracking-[0.2em] uppercase text-[#2563EB] font-bold">
+              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[#695630]">
                 Delivery model
               </div>
-              <h2 className="mt-3 font-heading text-3xl md:text-5xl font-semibold tracking-tight text-slate-900">
+              <h2 className="mt-3 max-w-3xl font-serif text-4xl font-normal leading-tight tracking-tight text-[#0A192F] md:text-5xl">
                 What happens after you contact SaturnMax
               </h2>
             </div>
@@ -522,14 +522,14 @@ export default function HomePage() {
           </div>
           <div className="mb-5 flex flex-wrap gap-2 text-xs font-semibold text-slate-600">
             {VIDEO_DETAIL_POINTS.map((point) => (
-              <span key={point} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">
+              <span key={point} className="border border-[#DED6C8] px-3 py-1.5 text-[#425063]">
                 {point}
               </span>
             ))}
           </div>
           <div
             ref={heroVideoShellRef}
-            className="hero-video-shell overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 shadow-xl"
+            className="hero-video-shell overflow-hidden rounded-sm border border-[#B19260] bg-[#0A192F] shadow-[0_16px_48px_rgba(10,25,47,0.12)]"
             data-motion
           >
             <Player
@@ -565,40 +565,36 @@ export default function HomePage() {
       </section>
 
       {/* ---- Services ------------------------------------------------- */}
-      <section id="services" className="py-20 md:py-28 bg-slate-50/50 border-y border-slate-200">
+      <section id="services" className="scroll-mt-16 border-y border-[#DED6C8] bg-[#F3EEE4] py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-6 md:px-10">
           <div className="mb-12">
-            <div className="text-xs tracking-[0.2em] uppercase text-[#2563EB] font-bold">
+            <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[#695630]">
               What we do
             </div>
-            <h2 className="mt-3 font-heading text-3xl md:text-5xl font-semibold tracking-tight text-slate-900">
-              Services built for the future
+            <h2 className="mt-3 max-w-3xl font-serif text-4xl font-normal leading-tight tracking-tight text-[#0A192F] md:text-5xl">
+              Engineering expertise, when you need it
             </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SERVICES.map((s) => {
+          <div className="grid grid-cols-1 gap-px border border-[#DED6C8] bg-[#DED6C8] md:grid-cols-2 lg:grid-cols-3">
+            {SERVICES.map((s, index) => {
               const Icon = SERVICE_ICONS[s.title] || Sparkles;
               return (
                 <div
                   key={s.title}
-                  className="group relative bg-white border border-slate-200 rounded-2xl p-7 hover:border-[#2563EB]/30 hover:shadow-lg transition-all"
+                  className="group relative bg-[#FBFAF7] p-6 transition-colors hover:bg-white md:p-8"
                   data-testid={`service-${s.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
                   data-motion
                 >
-                  <div className="motion-icon inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[#2563EB]/10 text-[#2563EB] mb-5">
-                    <Icon className="h-5 w-5" />
+                  <div className="mb-7 flex items-center justify-between text-[#695630]">
+                    <span className="text-xs tracking-[0.17em]">0{index + 1}</span>
+                    <Icon aria-hidden="true" className="h-5 w-5" />
                   </div>
-                  <h3 className="font-heading text-xl font-semibold text-slate-900">
+                  <h3 className="font-serif text-2xl font-normal text-[#0A192F]">
                     {s.title}
                   </h3>
                   <p className="mt-2 text-sm text-slate-600 leading-relaxed">
                     {s.blurb}
                   </p>
-                  <div
-                    className={`mt-5 inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${s.tag.color}`}
-                  >
-                    {s.tag.label}
-                  </div>
                 </div>
               );
             })}
@@ -607,15 +603,15 @@ export default function HomePage() {
       </section>
 
       {/* ---- Proof / Credibility ------------------------------------- */}
-      <section id="proof" className="py-20 md:py-28">
+      <section id="proof" className="scroll-mt-16 bg-[#FBFAF7] py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-14 items-start">
             <div>
-              <div className="text-xs tracking-[0.2em] uppercase text-[#2563EB] font-bold">
+              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[#695630]">
                 Why SaturnMax Technologies
               </div>
-              <h2 className="mt-3 font-heading text-3xl md:text-5xl font-semibold tracking-tight text-slate-900">
-                Global engineering with US-ready operating rhythm
+              <h2 className="mt-3 max-w-3xl font-serif text-4xl font-normal leading-tight tracking-tight text-[#0A192F] md:text-5xl">
+                Global engineering. US-aligned delivery.
               </h2>
               <p className="mt-5 text-base text-slate-600 leading-relaxed">
                 We combine vetted senior talent, practical delivery governance,
@@ -626,10 +622,10 @@ export default function HomePage() {
                 {DELIVERY_PROMISES.map((promise) => (
                   <div
                     key={promise}
-                    className="flex items-start gap-3 rounded-lg border border-slate-200 bg-white p-4"
+                    className="flex items-start gap-3 border-t border-[#DED6C8] py-3"
                     data-motion
                   >
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#695630]" />
                     <span className="text-sm text-slate-700 leading-snug">{promise}</span>
                   </div>
                 ))}
@@ -639,15 +635,15 @@ export default function HomePage() {
               {CASE_STUDIES.slice(1).map((item) => (
                 <article
                   key={item.client}
-                  className="rounded-lg border border-slate-200 bg-white p-6 hover:border-[#2563EB]/30 hover:shadow-md transition-all"
+                  className="border-l border-[#B19260] bg-[#F3EEE4] p-6 md:p-8"
                   data-testid={`case-study-${item.client.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
                   data-motion
                 >
-                  <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] font-bold text-[#2563EB]">
+                  <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] font-semibold text-[#695630]">
                     <ShieldCheck className="h-3.5 w-3.5" />
                     {item.client}
                   </div>
-                  <h3 className="mt-3 font-heading text-xl font-semibold text-slate-900">
+                  <h3 className="mt-3 font-serif text-2xl font-normal text-[#0A192F]">
                     {item.result}
                   </h3>
                   <p className="mt-2 text-sm text-slate-600 leading-relaxed">
@@ -661,18 +657,18 @@ export default function HomePage() {
       </section>
 
       {/* ---- Careers / Open positions -------------------------------- */}
-      <section id="careers" className="py-20 md:py-28">
+      <section id="careers" className="scroll-mt-16 border-t border-[#DED6C8] bg-[#F3EEE4] py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-6 md:px-10">
           <div className="mb-10">
-            <div className="text-xs tracking-[0.2em] uppercase text-[#2563EB] font-bold">
+            <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[#695630]">
               Careers
             </div>
-            <h2 className="mt-3 font-heading text-3xl md:text-5xl font-semibold tracking-tight text-slate-900">
-              Open positions at SaturnMax Technologies
+            <h2 className="mt-3 max-w-3xl font-serif text-4xl font-normal leading-tight tracking-tight text-[#0A192F] md:text-5xl">
+              Open roles at SaturnMax
             </h2>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 overflow-hidden divide-y divide-slate-200 bg-white">
+          <div className="overflow-hidden border-y border-[#DED6C8] bg-[#FBFAF7] divide-y divide-[#DED6C8]">
             {jobsLoading && (
               <div className="p-8 text-center text-slate-500 text-sm">
                 Loading roles...
@@ -686,12 +682,12 @@ export default function HomePage() {
             {jobs.map((job) => (
               <div
                 key={job.id}
-                className="p-6 md:p-7 flex flex-col md:flex-row md:items-center md:justify-between gap-5 hover:bg-slate-50/60 transition-colors"
+                className="p-6 md:p-7 flex flex-col md:flex-row md:items-center md:justify-between gap-5 hover:bg-white transition-colors"
                 data-testid={`job-row-${job.id}`}
                 data-motion
               >
                 <div>
-                  <h3 className="font-heading text-lg md:text-xl font-semibold text-slate-900">
+                  <h3 className="font-serif text-2xl font-normal text-[#0A192F]">
                     {job.title}
                   </h3>
                   <div className="mt-3 flex flex-wrap gap-2">
@@ -722,15 +718,15 @@ export default function HomePage() {
       </section>
 
       {/* ---- Application process ------------------------------------- */}
-      <section id="apply-section" className="py-20 md:py-28 bg-slate-50/50 border-y border-slate-200">
+      <section id="apply-section" className="scroll-mt-16 border-y border-[#DED6C8] bg-[#FBFAF7] py-16 md:py-24">
         <div className="max-w-6xl mx-auto px-6 md:px-10">
           <div className="mb-10 grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-8 items-end">
             <div>
-              <div className="text-xs tracking-[0.2em] uppercase text-[#2563EB] font-bold">
+              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[#695630]">
                 Application process
               </div>
-              <h2 className="mt-3 font-heading text-3xl md:text-5xl font-semibold tracking-tight text-slate-900">
-                Create your tech profile for recruiter reach
+              <h2 className="mt-3 max-w-3xl font-serif text-4xl font-normal leading-tight tracking-tight text-[#0A192F] md:text-5xl">
+                Build your candidate profile
               </h2>
               <p className="mt-4 text-sm md:text-base text-slate-600 leading-relaxed">
                 Create a candidate profile once, keep your resume and skills current, then apply to any open job from the Candidate Portal.
@@ -748,19 +744,19 @@ export default function HomePage() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="border border-[#DED6C8] bg-[#F3EEE4] p-5 md:p-7">
               <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                <ClipboardCheck className="h-4 w-4 text-[#2563EB]" />
+                <ClipboardCheck className="h-4 w-4 text-[#695630]" />
                 Hiring flow
               </div>
               <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {APPLICATION_STEPS.map((step, index) => (
                   <div
                     key={step}
-                    className="motion-process-step flex items-center gap-3 rounded-lg bg-slate-50 px-3 py-2.5 text-sm text-slate-700"
+                    className="motion-process-step flex items-center gap-3 border-t border-[#DED6C8] px-2 py-2.5 text-sm text-slate-700"
                     data-motion
                   >
-                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#2563EB] text-[11px] font-bold text-white">
+                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#0A192F] text-[11px] font-bold text-[#F8F4EB]">
                       {index + 1}
                     </span>
                     {step}
@@ -785,8 +781,8 @@ export default function HomePage() {
                 body: "Follow stage updates, messages, document requests, offer steps, and onboarding from your dashboard.",
               },
             ].map((item) => (
-              <article key={item.title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" data-motion>
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#2563EB]/10 text-[#2563EB]">
+              <article key={item.title} className="border-t border-[#B19260] bg-[#F8F4EB] p-6" data-motion>
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#EDE3D0] text-[#695630]">
                   <ClipboardCheck className="h-5 w-5" />
                 </div>
                 <h3 className="mt-4 font-heading text-lg font-semibold text-slate-900">{item.title}</h3>
@@ -795,10 +791,10 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-blue-100 bg-blue-50/70 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 flex flex-col gap-3 border border-[#DED6C8] bg-[#F3EEE4] p-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <div className="text-sm font-semibold text-blue-950">Ready to apply?</div>
-              <p className="mt-1 text-xs leading-relaxed text-blue-900/80">
+              <div className="text-sm font-semibold text-[#0A192F]">Ready to apply?</div>
+              <p className="mt-1 text-xs leading-relaxed text-[#425063]">
                 Open a role above or create your profile first. The full application form is inside the Candidate Portal.
               </p>
             </div>
@@ -808,7 +804,7 @@ export default function HomePage() {
                 event.preventDefault();
                 handleCreateTechProfile();
               }}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-[#2563EB] px-5 text-sm font-semibold text-white hover:bg-[#1D4ED8]"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-[#0A192F] px-5 text-sm font-semibold text-white hover:bg-[#162A43]"
             >
               Create tech profile
               <ArrowRight className="h-4 w-4" />
@@ -818,36 +814,36 @@ export default function HomePage() {
       </section>
 
       {/* ---- How it works -------------------------------------------- */}
-      <section id="how" className="py-20 md:py-28">
+      <section id="how" className="scroll-mt-16 bg-[#0A192F] py-16 text-[#F8F4EB] md:py-24">
         <div className="max-w-7xl mx-auto px-6 md:px-10">
           <div className="mb-12">
-            <div className="text-xs tracking-[0.2em] uppercase text-[#2563EB] font-bold">
+            <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E7D3AD]">
               How it works
             </div>
-            <h2 className="mt-3 font-heading text-3xl md:text-5xl font-semibold tracking-tight text-slate-900">
-              From intro call to live team in days
+            <h2 className="mt-3 max-w-3xl font-serif text-4xl font-normal leading-tight tracking-tight text-[#F8F4EB] md:text-5xl">
+              From discovery call to dedicated team
             </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((step) => (
               <div
                 key={step.n}
-                className="relative bg-white border border-slate-200 rounded-2xl p-7 hover:border-[#2563EB]/30 hover:shadow-md transition-all"
+                className="relative border-t border-[#D3B581]/50 pt-6"
                 data-testid={`how-step-${step.n}`}
                 data-motion
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs tracking-[0.2em] uppercase text-[#2563EB] font-bold">
+                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#695630]">
                     {step.n}
                   </span>
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#0A192F]/5 text-[#0A192F]">
+                  <span className="inline-flex h-9 w-9 items-center justify-center border border-[#D3B581]/40 text-[#E7D3AD]">
                     <step.Icon className="h-4 w-4" />
                   </span>
                 </div>
-                <h3 className="mt-5 font-heading text-lg font-semibold text-slate-900">
+                <h3 className="mt-5 font-serif text-2xl text-[#F8F4EB]">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                <p className="mt-2 text-sm leading-relaxed text-[#D1D9E5]">
                   {step.blurb}
                 </p>
               </div>
@@ -857,20 +853,20 @@ export default function HomePage() {
       </section>
 
       {/* ---- Contact -------------------------------------------------- */}
-      <section id="contact" className="py-20 md:py-28 bg-slate-50/50 border-t border-slate-200">
+      <section id="contact" className="scroll-mt-16 border-t border-[#DED6C8] bg-[#F3EEE4] py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-6 md:px-10">
           <div className="mb-12">
-            <div className="text-xs tracking-[0.2em] uppercase text-[#2563EB] font-bold">
+            <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[#695630]">
               Get in touch
             </div>
-            <h2 className="mt-3 font-heading text-3xl md:text-5xl font-semibold tracking-tight text-slate-900">
-              Contact SaturnMax Technologies
+            <h2 className="mt-3 max-w-3xl font-serif text-4xl font-normal leading-tight tracking-tight text-[#0A192F] md:text-5xl">
+              Let’s talk about your roadmap
             </h2>
           </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.8fr_1.2fr]">
             {/* left: offices */}
             <div className="space-y-5">
-              <div className="bg-white rounded-2xl border border-slate-200 p-6 md:p-7" data-motion>
+              <div className="border border-[#DED6C8] bg-[#FBFAF7] p-6 md:p-8" data-motion>
                 <div className="text-sm font-semibold text-slate-900">
                   Headquarters
                 </div>
@@ -898,7 +894,7 @@ export default function HomePage() {
             {/* right: message form */}
             <form
               onSubmit={handleContactSubmit}
-              className="bg-white rounded-2xl border border-slate-200 p-6 md:p-7 space-y-5"
+              className="space-y-5 border border-[#DED6C8] bg-white p-6 md:p-8"
               data-testid="contact-form"
               data-motion
             >
@@ -1025,7 +1021,7 @@ export default function HomePage() {
       <section className="bg-[#0A192F] text-white">
         <div className="max-w-7xl mx-auto px-6 md:px-10 py-14 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
-            <h3 className="font-heading text-2xl md:text-3xl font-semibold tracking-tight">
+            <h3 className="font-serif text-3xl font-normal tracking-tight text-[#F8F4EB] md:text-4xl">
               Ready to build your US tech team?
             </h3>
             <p className="mt-2 text-sm text-white/70">
@@ -1034,30 +1030,30 @@ export default function HomePage() {
           </div>
           <a
             href="#contact"
-            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-[#2563EB] px-6 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1D4ED8] md:w-auto"
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-sm bg-[#F8F4EB] px-6 text-sm font-semibold text-[#0A192F] transition-colors hover:bg-[#E7D3AD] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E7D3AD] md:w-auto"
             data-testid="footer-cta-book-call"
           >
-            Book free discovery call
+            Book a discovery call
             <ArrowRight className="h-4 w-4" />
           </a>
         </div>
       </section>
 
-      <footer className="py-8 border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-6 md:px-10 flex flex-col md:flex-row gap-3 md:items-center md:justify-between text-xs text-slate-500">
+      <footer className="border-t border-[#F8F4EB]/15 bg-[#0A192F] py-9">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 flex flex-col md:flex-row gap-4 text-xs text-[#D1D9E5] md:items-center md:justify-between">
           <div>
             © {new Date().getFullYear()} SaturnMax Technologies Private Limited, India
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <a href="#contact" className="hover:text-slate-800">Privacy</a>
-            <a href="#contact" className="hover:text-slate-800">Terms</a>
-            <a href="#careers" className="hover:text-slate-800">Careers</a>
-            <a href="#contact" className="hover:text-slate-800">Contact</a>
+            <a href="#contact" className="hover:text-[#E7D3AD]">Privacy</a>
+            <a href="#contact" className="hover:text-[#E7D3AD]">Terms</a>
+            <a href="#careers" className="hover:text-[#E7D3AD]">Careers</a>
+            <a href="#contact" className="hover:text-[#E7D3AD]">Contact</a>
             <a
               href={LINKEDIN_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-slate-800"
+              className="inline-flex items-center gap-1.5 hover:text-[#E7D3AD]"
             >
               <Linkedin className="h-3.5 w-3.5" />
               LinkedIn
@@ -1071,7 +1067,7 @@ export default function HomePage() {
 
 /* ---- Small local components ------------------------------------------- */
 const inputClass =
-  "w-full h-11 rounded-md border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:border-transparent";
+  "w-full h-11 rounded-md border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#927345] focus:border-transparent";
 
 function Field({ label, children, className = "" }) {
   return (
