@@ -1,0 +1,10 @@
+.strip{height:51px;background:transparent;border-bottom-color:#f7f4e827}
+.wordmark{letter-spacing:.067em;font-size:.86rem;gap:.58rem;text-transform:none;font-family:Inter Tight,Arial,sans-serif;font-weight:690}
+.wordmark img{width:34px;height:34px;border-radius:0;object-fit:contain}
+.wordmark small{text-transform:uppercase;letter-spacing:.11em;font-size:.57rem;padding-left:.55rem;margin-left:.12rem;border-left:1px solid #dfe8d43b;color:#dfe8d4;opacity:.8}
+.gallery-screen{isolation:isolate;background:#0c1919}
+.gallery-image{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 52%;opacity:0;z-index:0;transition:opacity 1050ms cubic-bezier(.29,.62,.31,1)}
+.gallery-image.outgoing{opacity:1;z-index:1;transition:none}
+.gallery-image.current{opacity:1;z-index:2}
+@media(max-width:700px){.strip{height:47px}.wordmark{font-size:.77rem;letter-spacing:.045em}.wordmark img{width:30px;height:30px}.wordmark small{font-size:.53rem}}
+@media(prefers-reduced-motion:reduce){.gallery-image{transition:none!important}}

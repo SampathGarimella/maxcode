@@ -1,0 +1,52 @@
+/* A single editorial wordmark, with its orbit mark rendered in white. */
+.strip{height:auto;min-height:62px;padding:7px 12px}
+.strip .wordmark{gap:clamp(.42rem,1.1vw,.64rem);min-height:44px;letter-spacing:0;color:var(--ivory)}
+.strip .wordmark img{width:clamp(31px,3.1vw,40px);height:auto;aspect-ratio:1;flex:none;filter:brightness(0) invert(1)}
+.brand-name{font-family:inherit;font-size:clamp(1.03rem,.85rem + .55vw,1.24rem);font-weight:650;line-height:1.15;letter-spacing:-.012em;white-space:nowrap}
+/* The centered gallery grows up to one quarter wider as it enters view. */
+.hero .data-gallery{--crop:0px;width:min(50vw,50rem);margin:clamp(34px,5.2vw,76px) auto 0}
+.data-gallery .film-opening{width:calc(100% + 25% * var(--expand));margin-inline:calc(-12.5% * var(--expand))}
+.data-gallery .gallery-screen{aspect-ratio:16/9;clip-path:none;border-radius:clamp(12px,1.55vw,22px);box-shadow:0 12px 44px #0005}
+.guide-cover strong,.reader-cover strong{padding-bottom:1.8rem}.guide-cover em{display:none}
+.stat-grid article{grid-template-rows:clamp(90px,14vw,185px) 1fr}.stat-grid .bar{height:100%}
+.problem-track .pin{width:min(100% - 3rem,76rem)}
+.hiring-deck{--hiring-enter:1;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr) minmax(0,.75fr);align-items:center;gap:clamp(4px,1.9vw,31px);width:100%;text-align:left}
+.hiring-deck .process-card{width:100%;z-index:1}
+.side-process{--dir:-1;background:#1d3024;border:1px solid #d8e6cd33;color:#f1f2e6;border-radius:20px;padding:clamp(12px,2.4vw,30px);min-height:232px;transform:translateX(calc(var(--dir)*(1 - var(--hiring-enter))*48px)) translateY(calc((1 - var(--hiring-enter))*57px)) rotate(calc(var(--dir)*var(--hiring-enter)*4deg));opacity:calc(.35 + .65*var(--hiring-enter));box-shadow:0 12px 30px #040c073d}
+.side-handoff{--dir:1;background:#273327}.side-process .mono{color:#bcd2b6;font-size:.65rem}.side-process h3{font-size:clamp(1.3rem,2.5vw,2.4rem);font-weight:710;letter-spacing:-.021em;line-height:1.04;margin:15px 0 12px}.side-process>p:not(.mono){color:#cad4c7;line-height:1.35;font-size:.92rem;max-width:26ch}.side-rules{display:grid;gap:6px;margin-top:18px}.side-rules i{height:2px;width:70%;background:#a4bd952e;border-radius:5px}.side-rules i:nth-child(2){width:46%}.side-rules i:nth-child(3){width:61%}
+.work-outro{--gather:1;display:block;position:relative;min-height:160svh;padding:0;overflow:clip}.outro-pin{position:sticky;top:0;height:100svh;display:grid;align-content:center;justify-items:center;overflow:clip}.work-outro h2{z-index:3;position:relative;transform:translateY(calc((1 - var(--gather))*20px));font-size:clamp(3.8rem,13vw,13rem);margin-bottom:1.5vh;text-shadow:0 12px 42px #0006}
+/* Assemble by scroll; the inner glyphs drift on a separate animation layer. */
+.outro-icons{width:min(92%,56rem);height:clamp(118px,28vw,340px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;isolation:isolate;pointer-events:none}
+.outro-icon{--from-x:-36vw;--from-y:72px;--rest-y:-10%;--tilt:-10deg;transform:translate3d(calc((1 - var(--gather))*var(--from-x)),calc(var(--rest-y) + (1 - var(--gather))*var(--from-y)),0) rotate(calc(var(--tilt) + (1 - var(--gather))*var(--tilt))) scale(calc(.64 + .36*var(--gather)));opacity:var(--gather)}
+.outro-icon:nth-child(2){--from-x:0px;--from-y:155px;--rest-y:13%;--tilt:2deg;}
+.outro-icon:nth-child(3){--from-x:36vw;--from-y:48px;--rest-y:-13%;--tilt:11deg;}
+.outro-icon svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 13px 18px #0006);}
+.outro-floating .outro-icon svg{animation:outro-drift 4.45s ease-in-out both}
+.outro-floating .outro-icon:nth-child(2) svg{animation-delay:.12s}
+.outro-floating .outro-icon:nth-child(3) svg{animation-delay:.27s}
+@keyframes outro-drift{0%,100%{transform:none}28%{transform:translate3d(-4%,2%,0) rotate(-3deg)}61%{transform:translate3d(4%,-6%,0) rotate(4deg)}}
+@media(max-width:700px){
+ .strip{min-height:56px}.hero .data-gallery{width:min(76vw,29rem);margin-top:clamp(32px,8vw,50px)}
+ .problem-track .pin{width:calc(100% - 1.4rem)}
+ .hiring-deck{grid-template-columns:1fr 1fr;gap:9px;align-items:stretch}.hiring-deck .process-card{grid-column:1/-1;grid-row:1;width:min(100%,23rem);justify-self:center}
+ .side-process{border-radius:13px;min-height:0;padding:11px}.side-process h3{margin:8px 0 6px;font-size:clamp(1rem,4.45vw,1.5rem)}.side-process>p:not(.mono){font-size:.74rem}.side-rules{display:none}.pin-caption{margin-top:29px}
+ .work-outro{min-height:130svh}.work-outro h2{font-size:clamp(2.85rem,13.1vw,6.3rem)}.outro-icons{height:clamp(135px,37vw,220px)}
+}
+@media(prefers-reduced-motion:reduce){.work-outro{min-height:0}.outro-pin{position:relative;height:auto;min-height:70svh}.side-process{transform:none;opacity:1}}
+
+.strip{position:relative;z-index:11;padding-inline:80px}
+.portal-menu{position:absolute;right:clamp(9px,4vw,44px);top:50%;transform:translateY(-50%);font-family:"Inter Tight",Arial,sans-serif;color:#f7f4e8}
+.portal-menu summary{list-style:none;border:1px solid #bfd4b469;border-radius:999px;padding:0 16px;min-height:40px;display:grid;place-content:center;font-weight:650}
+.portal-menu summary::-webkit-details-marker{display:none}
+.portal-menu[open] summary,.portal-menu summary:hover{background:#c9dfb638}
+.portal-menu-links{position:absolute;right:0;top:calc(100% + 8px);min-width:174px;padding:6px;border-radius:14px;background:#f2efe1;color:#142318;box-shadow:0 12px 36px #0006}
+.portal-menu-links a{display:flex;align-items:center;min-height:44px;padding:6px 11px;border-radius:8px;font-weight:620}
+.portal-menu-links a:hover{background:#dbe5cc}
+@media(max-width:460px){.strip{padding-inline:10px 76px;justify-items:start}.portal-menu summary{padding:0 11px}}
+.guide-links button i svg{display:block;width:12px;height:12px}
+.careers-bridge{background:#e4e9da;color:#142318;text-align:center;padding:clamp(65px,10vw,135px) 0}
+.careers-bridge h2{margin:14px auto 20px}
+.careers-bridge .copy{margin:0 auto 24px}
+.career-actions,.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.career-actions .btn-outline{color:#142318;background:transparent;border:1px solid #536f54}
+.career-actions .btn-outline:hover{background:#d3e0ca}

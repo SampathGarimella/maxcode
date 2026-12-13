@@ -1,0 +1,17 @@
+/* The opener is its own scene, never a transparent layer over headline text. */
+:root{--entrance-clear:1.8s}
+html:not(.has-icon-intro) .engineering-intro{display:none}
+html.has-icon-intro .engineering-intro{position:fixed;inset:0;height:auto;z-index:25;display:grid;background:#0c130f;overflow:hidden;isolation:isolate;pointer-events:none;animation:icon-screen-clear var(--entrance-clear) linear both;place-items:center}
+html.has-icon-intro .hero .hero-intro{animation-delay:var(--entrance-clear)}
+html.has-icon-intro .hero h1 span:first-child b{animation-delay:calc(var(--entrance-clear) + .02s)}
+html.has-icon-intro .hero h1 span:nth-child(2) b{animation-delay:calc(var(--entrance-clear) + .14s)}
+html.has-icon-intro .hero .lede{animation-delay:calc(var(--entrance-clear) + .24s)}
+html.has-icon-intro .hero .film-opening{animation-delay:calc(var(--entrance-clear) + .28s)}
+html.has-icon-intro .hero h1 b{animation-name:headline-after-icons}
+@keyframes headline-after-icons{0%{opacity:0;transform:translate3d(0,103%,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
+.intro-glyph{grid-area:1/1;width:clamp(105px,17vw,240px);filter:drop-shadow(0 19px 22px #0006);animation:assemble-engineering 1.68s cubic-bezier(.19,.73,.2,1) both;transform-origin:center;will-change:transform,opacity}.intro-glyph svg{width:100%;height:auto;display:block}.intro-glyph-1{--start-x:-42vw;--start-y:7vh;--start-rot:-24deg;--rest-x:-53%;--rest-y:-6%;--rest-rot:-17deg;z-index:2}.intro-glyph-2{--start-x:0vw;--start-y:-39vh;--start-rot:24deg;--rest-x:23%;--rest-y:-42%;--rest-rot:12deg;z-index:3}.intro-glyph-3{--start-x:42vw;--start-y:10vh;--start-rot:15deg;--rest-x:19%;--rest-y:23%;--rest-rot:9deg;z-index:4}
+@keyframes assemble-engineering{0%{opacity:0;transform:translate(var(--start-x),var(--start-y)) rotate(var(--start-rot)) scale(.62)}16%{opacity:1}53%,72%{opacity:1;transform:translate(var(--rest-x),var(--rest-y)) rotate(var(--rest-rot)) scale(1)}100%{opacity:0;transform:translate(var(--rest-x),calc(var(--rest-y) - 44px)) rotate(var(--rest-rot)) scale(.92)}}
+@keyframes icon-screen-clear{0%,75%{opacity:1;visibility:visible}99%{opacity:0;visibility:visible}100%{opacity:0;visibility:hidden}}
+.eng-object{filter:drop-shadow(0 6px 3px #24342950)}
+@media(max-width:670px){.intro-glyph{width:clamp(95px,26vw,165px)}.map .eng-object{filter:drop-shadow(0 3px 2px #2434295c)}}
+@media(prefers-reduced-motion:reduce){html.has-icon-intro .engineering-intro{display:none}}

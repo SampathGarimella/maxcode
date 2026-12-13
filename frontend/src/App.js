@@ -2,7 +2,7 @@ import React from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "sonner";
 import { AuthProvider } from "./context/AuthContext";
-import HomePage from "./pages/HomePage";
+import CareersPage from "./pages/CareersPage";
 import LoginPage from "./pages/LoginPage";
 import RoleLoginPage from "./pages/RoleLoginPage";
 import ConsultantDashboard from "./pages/ConsultantDashboard";
@@ -31,6 +31,14 @@ import Settings from "./pages/Settings";
 import WorkProfile from "./pages/WorkProfile";
 import "./App.css";
 
+function PublicHome() {
+  React.useEffect(() => {
+    const entry = process.env.NODE_ENV === "production" ? "/" : "/story/index.html";
+    window.location.replace(entry + window.location.hash);
+  }, []);
+  return <a href="/story/index.html">SaturnMax Technologies home</a>;
+}
+
 function App() {
   return (
     <AuthProvider>
@@ -55,7 +63,8 @@ function App() {
           }}
         />
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={<PublicHome />} />
+          <Route path="/careers" element={<CareersPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/consultant-login" element={<RoleLoginPage role="consultant" />} />
           <Route path="/employee-login" element={<RoleLoginPage role="employee" />} />

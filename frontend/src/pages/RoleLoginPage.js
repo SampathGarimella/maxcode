@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { ArrowLeft, Eye, EyeOff, UserCog, BriefcaseBusiness } from "lucide-react";
-import Logo from "../components/Logo";
 import LoginMenu from "../components/LoginMenu";
+import "./public-auth.css";
 import { useAuth } from "../context/AuthContext";
 import { recordLoginEvent } from "../lib/api";
 import {
@@ -123,93 +123,97 @@ export default function RoleLoginPage({ role = "consultant" }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#EDF6EF]">
-      <header className="relative z-[60] mx-auto mt-2 w-[calc(100%_-_1rem)] max-w-[92rem] rounded-2xl border border-[#D1E2D6] bg-white sm:w-[calc(100%_-_2rem)]">
-        <div className="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
-          <Logo />
-          <div className="flex items-center gap-4">
+    <div className="public-auth public-auth--role">
+      <header className="public-auth__header">
+        <div className="public-auth__header-inner">
+          <Link to="/" className="public-auth__brand" data-testid="brand-logo-link">
+            <img src="/story/assets/saturnmax-mark.png" width="36" height="36" alt="" />
+            <span>SaturnMax Technologies</span>
+          </Link>
+          <div className="public-auth__nav">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-sm text-[#176440] hover:text-[#103A2B] font-medium"
+              className="public-auth__home-link"
             >
               <ArrowLeft className="h-4 w-4" />
-              Back to Home
+              <span>Home</span>
             </Link>
             <LoginMenu />
           </div>
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-6 md:px-10 py-10 md:py-16 grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-8 items-start">
-        <section className="rounded-2xl bg-[#103A2B] p-8 md:p-10 text-white overflow-hidden relative">
-          <div className="absolute inset-x-0 bottom-0 h-px bg-[#75C59A]/50" />
+      <main className="public-auth__main public-auth__main--split">
+        <section className="public-auth__intro">
           <div className="relative">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white/85">
+            <span className="public-auth__eyebrow">
               <Icon className="h-3.5 w-3.5" />
               {config.eyebrow}
             </span>
-            <h1 className="mt-5 font-serif text-4xl font-normal tracking-tight text-[#F4F9F5] md:text-5xl">
+            <h1 className="public-auth__intro-title">
               {config.title}
             </h1>
-            <p className="mt-4 text-sm md:text-base text-white/70 leading-relaxed">
+            <p className="public-auth__intro-copy">
               Sign in with your assigned SaturnMax work account.
             </p>
           </div>
         </section>
 
-        <section className="rounded-2xl border border-[#D1E2D6] bg-[#FFFFFF] p-7 md:p-9 shadow-sm">
-          <h2 className="font-heading text-3xl font-semibold tracking-tight text-[#103A2B]">
+        <section className="public-auth__card">
+          <h2 className="public-auth__title">
             Sign in
           </h2>
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="public-auth__description">
             Use your assigned work credentials to access this portal.
           </p>
-          <p className="mt-3 rounded-2xl border border-[#D1E2D6] bg-[#EDF6EF] p-3 text-xs leading-relaxed text-slate-600">
+          <p className="public-auth__notice">
             Use your invitation email to set your password. Contact{" "}
-            <a href="mailto:hr@saturnmax.com" className="font-semibold text-[#176440] hover:text-[#103A2B]">
+            <a href="mailto:hr@saturnmax.com" className="public-auth__inline-link">
               hr@saturnmax.com
             </a>{" "}
             if you need a new invite or password setup link.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-            <label className="block">
-              <span className="block text-sm text-slate-600 mb-1.5">Email address</span>
+            <div>
+              <label className="public-auth__label" htmlFor="role-login-email">Email address</label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@company.com"
                 className={inputClass}
+                id="role-login-email"
                 autoComplete="email"
               />
-            </label>
-            <label className="block">
-              <span className="block text-sm text-slate-600 mb-1.5">Password</span>
+            </div>
+            <div>
+              <label className="public-auth__label" htmlFor="role-login-password">Password</label>
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter password"
-                  className={`${inputClass} pr-11`}
+                  className={`${inputClass} public-auth__input--password`}
+                  id="role-login-password"
                   autoComplete="current-password"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((value) => !value)}
-                  className="absolute inset-y-0 right-0 px-3 text-slate-400 hover:text-slate-700"
+                  className="public-auth__eye"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
-            </label>
+            </div>
 
             <button
               type="submit"
               disabled={busy}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-[#103A2B] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1A503D] transition-colors disabled:opacity-60"
+              className="public-auth__submit"
             >
               {busy ? "Signing in..." : `Sign in to ${config.eyebrow.toLowerCase()}`}
             </button>
@@ -236,4 +240,4 @@ export default function RoleLoginPage({ role = "consultant" }) {
 }
 
 const inputClass =
-  "w-full h-11 rounded-md border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#176440] focus:border-transparent";
+  "public-auth__input";

@@ -34,7 +34,7 @@
   },
   "scripts": {
     "start": "craco start",
-    "build": "craco build",
+    "build": "craco build && node scripts/package-site.cjs",
     "remotion:preview": "remotion preview src/remotion/index.jsx",
     "remotion:render:hero": "mkdir -p out/remotion && remotion render src/remotion/index.jsx SaturnMaxHeroExplainer out/remotion/hero-explainer.mp4",
     "remotion:render:linkedin:dev": "mkdir -p out/remotion && remotion render src/remotion/index.jsx SaturnMaxLinkedInDevTeams out/remotion/linkedin-dev-teams.mp4",

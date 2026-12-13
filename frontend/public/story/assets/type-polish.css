@@ -1,0 +1,37 @@
+/* Keep the editorial scale; loosen the type rather than shrinking every heading. */
+:root{--editorial-tracking:-.021em;--reading-tracking:.002em}
+.hero h1,.chapter-title,.answer h2,.outro h2,.model-intro>.chapter-title{font-weight:740;letter-spacing:var(--editorial-tracking);word-spacing:.055em}
+.hero h1{line-height:.93}
+.chapter-title,.answer h2,.outro h2{line-height:.98}
+.working .method-copy h3,.model-text h3,.case h3,.reader-copy h2,.reader-cover strong,.resources-pin .guide-cover strong,.library-copy h2,.questions h2{font-weight:720;letter-spacing:-.023em;word-spacing:.04em;line-height:1.02}
+.hero .lede{font-weight:620;letter-spacing:-.019em;line-height:1.17}
+.pin-caption,.answer .copy,.stat-grid p{font-weight:680;letter-spacing:-.025em;line-height:1.12}
+.resources-pin .guide-links button,.questions .faqs summary,.map-link,.map-link:is(:hover,:focus-visible){letter-spacing:var(--reading-tracking)}
+.editorial-method .method-tabs a{gap:0;padding-inline:17px}
+.paper-top{gap:12px}
+
+/* Use placement, hover movement and a keyboard outline, not text underlines. */
+a:any-link,button,summary{-webkit-tap-highlight-color:transparent}
+a:any-link,a:any-link:is(:hover,:active,:focus-visible),.resources-pin .guide-links button span,.resources-pin .guide-links button:is(:hover,:focus-visible) span,.model-chapter:target .model-text h3{text-decoration:none}
+.map-link,.map-link:is(:hover,:active,:focus-visible){text-decoration:none;background:none;color:#18251a;box-shadow:none;text-shadow:none}
+.map-link:active,.chapter-nav a:active,.resource:active,.btn:active,.editorial-method .method-tabs a:active{scale:1}
+.editorial-method .method-tabs a:hover,.editorial-method .method-tabs a[data-current]{background:transparent;color:#e7ecde}
+.editorial-method .method-tabs a[data-current]{border-color:#b3caa289}
+.resources-pin .guide-links button:is(:hover,:focus-visible) span{color:inherit}
+.footer a,.address a,.figure-note a,.model-text a,.outro>a{font-weight:700}
+.model-text a,.outro>a{display:inline-flex;align-items:center;gap:.45em}
+.model-text a::before{content:"‹";font-size:1.14em}
+.resources-pin .guide-links button i{transition:transform 290ms cubic-bezier(.22,.75,.22,1),background-color .18s}
+@media(hover:hover) and (pointer:fine){
+ .map-link:hover{color:#2d6040;translate:var(--label-x,0px) -2px}
+ .model-text a:hover,.outro>a:hover{translate:0 -1px}
+}
+@media(hover:none){
+ .resources-pin .guide-links button:hover i{transform:none;background:#e3e4d6}
+ .resources-pin .guide-cover:is(:hover,:focus-visible),.resources-pin .guide-cover:not(.front):not(:focus-visible):hover{scale:1;filter:none}
+ .faqs summary:hover,.questions .faqs summary:hover{color:inherit}
+}
+@media(max-width:390px){
+ .hero h1{font-size:clamp(2.72rem,12.7vw,4rem)}
+ .answer h2{font-size:clamp(2.68rem,9.7vw,4rem)}
+}

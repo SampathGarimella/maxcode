@@ -1,0 +1,12 @@
+.public-careers{font-family:"Inter Tight",Arial,sans-serif;min-height:100svh;padding:44px 20px;background:#0c130f;color:#f7f4e8}
+.public-careers__content{width:min(100%,52rem);margin:auto}
+.public-careers h1{font-weight:740;font-size:clamp(2.6rem,8vw,5rem);line-height:1;letter-spacing:-.035em;margin:24px 0 12px}
+.public-careers__content>p{max-width:43ch;color:#d2dbce;margin-bottom:20px}
+.public-careers section{margin-top:32px;display:grid;gap:10px}
+.public-careers article{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#f2efe1;color:#142318;padding:18px 24px;border-radius:18px}
+.public-careers h2{font-weight:720;font-size:1.4rem}
+.public-careers ul{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.public-careers li{font-size:.86rem;background:#dce7d0;padding:3px 9px;border-radius:999px}
+.public-careers__button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:5px 17px;border-radius:999px;background:#bdd79d;color:#142318;font-weight:700}
+.public-careers__button:hover{background:#a9c58a}
+@media(max-width:520px){.public-careers article{flex-direction:column;align-items:flex-start;padding:16px}}

@@ -43,8 +43,11 @@
           window.history.replaceState(
             null,
             null,
-            l.pathname.slice(0, -1) + decoded + l.hash
+            (l.pathname === "/app.html" ? "" : l.pathname.slice(0, -1)) + decoded + l.hash
           );
+        }
+        else if (l.pathname === "/app.html") {
+          window.history.replaceState(null, null, "/login" + l.search + l.hash);
         }
       })(window.location);
     </script>

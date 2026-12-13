@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { ArrowLeft, BriefcaseBusiness, Eye, EyeOff, UserCog } from "lucide-react";
-import Logo from "../components/Logo";
 import LoginMenu from "../components/LoginMenu";
+import "./public-auth.css";
 import { useAuth } from "../context/AuthContext";
 import {
   ROLE_HOME,
@@ -189,60 +189,62 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#EDF6EF]">
-      <header className="mx-auto mt-2 w-[calc(100%_-_1rem)] max-w-[92rem] rounded-2xl border border-[#D1E2D6] bg-white sm:w-[calc(100%_-_2rem)]">
-        <div className="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
-          <Logo />
-          <div className="flex items-center gap-4">
+    <div className="public-auth public-auth--candidate">
+      <header className="public-auth__header">
+        <div className="public-auth__header-inner">
+          <Link to="/" className="public-auth__brand" data-testid="brand-logo-link">
+            <img src="/story/assets/saturnmax-mark.png" width="36" height="36" alt="" />
+            <span>SaturnMax Technologies</span>
+          </Link>
+          <div className="public-auth__nav">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-sm text-[#176440] hover:text-[#103A2B] font-medium"
+              className="public-auth__home-link"
               data-testid="back-to-home"
             >
               <ArrowLeft className="h-4 w-4" />
-              Back to Home
+              <span>Home</span>
             </Link>
             <LoginMenu />
           </div>
         </div>
       </header>
 
-      <main className="flex-1 flex items-start justify-center px-6 py-10 md:py-16">
-        <div className="w-full max-w-md">
-          <div className="grid grid-cols-2 p-1 border border-[#D1E2D6] bg-[#DDEFE2] rounded-sm mb-6" role="tablist">
+      <main className="public-auth__main">
+        <div className="public-auth__candidate-column">
+          <div className="public-auth__tabs" role="tablist" aria-label="Candidate account">
             {TABS.map((t) => (
               <button
                 key={t.id}
                 role="tab"
                 onClick={() => setTab(t.id)}
                 data-testid={`tab-${t.id}`}
-                className={`py-2.5 text-sm font-medium rounded-md transition-colors ${
-                  tab === t.id
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
+                aria-selected={tab === t.id}
+                type="button"
+                className="public-auth__tab"
               >
                 {t.label}
               </button>
             ))}
           </div>
 
-          <div className="border border-[#D1E2D6] bg-white rounded-2xl shadow-sm p-7 md:p-9">
+          <div className="public-auth__card">
+            <span className="public-auth__eyebrow">Candidate portal</span>
             {tab === "signin" ? (
               <>
-                <h1 className="font-heading text-3xl font-semibold tracking-tight text-[#103A2B] md:text-4xl">
+                <h1 className="public-auth__title">
                   Welcome back
                 </h1>
-                <p className="mt-2 text-sm text-slate-500">
+                <p className="public-auth__description">
                   Sign in to your SaturnMax Technologies account to manage applications and messages.
                 </p>
               </>
             ) : (
               <>
-                <h1 className="font-heading text-3xl font-semibold tracking-tight text-[#103A2B] md:text-4xl">
+                <h1 className="public-auth__title">
                   Create your account
                 </h1>
-                <p className="mt-2 text-sm text-slate-500">
+                <p className="public-auth__description">
                   Join SaturnMax Technologies as a candidate. Track applications, interviews, and messages in one place.
                 </p>
               </>
@@ -269,55 +271,55 @@ export default function LoginPage() {
               )}
             </div>
 
-            <div className="my-6 flex items-center gap-3">
-              <div className="flex-1 h-px bg-slate-200" />
-              <span className="text-xs text-slate-500">
+            <div className="public-auth__separator">
+              <div className="public-auth__rule" />
+              <span className="text-xs">
                 or {tab === "signin" ? "sign in" : "sign up"} with email
               </span>
-              <div className="flex-1 h-px bg-slate-200" />
+              <div className="public-auth__rule" />
             </div>
 
             <form onSubmit={handleEmailSubmit} className="space-y-4" data-testid="email-auth-form">
               {tab === "signup" && (
                 <div>
-                  <label className="block text-sm text-slate-600 mb-1.5">Full name</label>
+                  <label className="public-auth__label" htmlFor="signup-name">Full name</label>
                   <input
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
                     className={inputClass}
-                    data-testid="signup-name"
+                    id="signup-name" data-testid="signup-name"
                   />
                 </div>
               )}
               <div>
-                <label className="block text-sm text-slate-600 mb-1.5">Email address</label>
+                <label className="public-auth__label" htmlFor="login-email">Email address</label>
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
                   className={inputClass}
-                  data-testid="login-email"
+                  id="login-email" data-testid="login-email"
                   autoComplete="email"
                 />
               </div>
               <div>
-                <label className="block text-sm text-slate-600 mb-1.5">Password</label>
+                <label className="public-auth__label" htmlFor="login-password">Password</label>
                 <div className="relative">
                   <input
                     type={showPassword ? "text" : "password"}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Your password"
-                    className={`${inputClass} pr-11`}
-                    data-testid="login-password"
+                    className={`${inputClass} public-auth__input--password`}
+                    id="login-password" data-testid="login-password"
                     autoComplete={tab === "signin" ? "current-password" : "new-password"}
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((s) => !s)}
-                    className="absolute inset-y-0 right-0 px-3 text-slate-400 hover:text-slate-700"
+                    className="public-auth__eye"
                     data-testid="toggle-password"
                     aria-label={showPassword ? "Hide password" : "Show password"}
                   >
@@ -333,7 +335,7 @@ export default function LoginPage() {
                     <button
                       type="button"
                       onClick={handleForgot}
-                      className="text-sm text-[#176440] hover:text-[#103A2B] font-medium"
+                      className="public-auth__inline-link"
                       data-testid="forgot-password"
                     >
                       Forgot password?
@@ -344,14 +346,14 @@ export default function LoginPage() {
 
               {tab === "signin" && (
                 <label
-                  className="flex items-center gap-2 text-sm text-slate-600 select-none cursor-pointer"
+                  className="public-auth__check-label"
                   data-testid="keep-signed-in-label"
                 >
                   <input
                     type="checkbox"
                     checked={keepSignedIn}
                     onChange={(e) => setKeepSignedIn(e.target.checked)}
-                    className="h-4 w-4 rounded border-slate-300 text-[#176440] focus:ring-[#176440]"
+                    className="public-auth__check"
                     data-testid="keep-signed-in"
                   />
                   Keep me signed in for 30 days
@@ -359,7 +361,7 @@ export default function LoginPage() {
               )}
 
               {tab === "signup" && (
-                <p className="rounded-2xl border border-[#D1E2D6] bg-[#EDF6EF] p-3 text-xs leading-relaxed text-slate-600">
+                <p className="public-auth__notice">
                   By creating a candidate account, you agree that SaturnMax Technologies may use your submitted profile, resume, application, and contact details for hiring, consulting, and communication purposes.
                 </p>
               )}
@@ -367,7 +369,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-[#103A2B] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1A503D] transition-colors disabled:opacity-60"
+                className="public-auth__submit"
                 data-testid={tab === "signin" ? "signin-submit" : "signup-submit"}
               >
                 {busy
@@ -380,13 +382,13 @@ export default function LoginPage() {
               </button>
             </form>
 
-            <div className="mt-5 text-center text-sm text-slate-600">
+            <div className="public-auth__switch">
               {tab === "signin" ? (
                 <>
                   Don't have an account?{" "}
                   <button
                     onClick={() => setTab("signup")}
-                    className="text-[#176440] font-semibold hover:text-[#103A2B]"
+                    className="public-auth__inline-link"
                     data-testid="switch-to-signup"
                   >
                     Create one free
@@ -397,7 +399,7 @@ export default function LoginPage() {
                   Already have an account?{" "}
                   <button
                     onClick={() => setTab("signin")}
-                    className="text-[#176440] font-semibold hover:text-[#103A2B]"
+                    className="public-auth__inline-link"
                     data-testid="switch-to-signin"
                   >
                     Sign in
@@ -425,7 +427,7 @@ export default function LoginPage() {
             </div>
           )}
 
-          <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="public-auth__alternates">
             <PortalLink
               to="/consultant-login"
               Icon={BriefcaseBusiness}
@@ -447,7 +449,7 @@ export default function LoginPage() {
 
 /* --- local ui bits --- */
 const inputClass =
-  "w-full h-11 rounded-md border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#176440] focus:border-transparent";
+  "public-auth__input";
 
 function OAuthButton({ onClick, children, dataTestId, disabled }) {
   return (
@@ -456,7 +458,7 @@ function OAuthButton({ onClick, children, dataTestId, disabled }) {
       onClick={onClick}
       disabled={disabled}
       data-testid={dataTestId}
-      className="inline-flex items-center justify-center gap-2 rounded-md border border-slate-300 bg-white py-2.5 text-sm font-medium text-slate-900 hover:bg-slate-50 transition-colors disabled:opacity-60"
+      className="public-auth__oauth"
     >
       {children}
     </button>
@@ -486,13 +488,13 @@ function PortalLink({ to, Icon, title, body }) {
   return (
     <Link
       to={to}
-      className="rounded-xl border border-slate-200 bg-white p-4 text-left hover:border-[#176440]/40 hover:shadow-sm transition-all"
+      className="public-auth__portal-link"
     >
-      <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-[#DDEFE2] text-[#176440]">
+      <span className="public-auth__portal-icon">
         <Icon className="h-4 w-4" />
       </span>
-      <div className="mt-3 text-sm font-semibold text-slate-900">{title}</div>
-      <p className="mt-1 text-xs text-slate-500 leading-relaxed">{body}</p>
+      <div className="public-auth__portal-title">{title}</div>
+      <p className="public-auth__portal-copy">{body}</p>
     </Link>
   );
 }

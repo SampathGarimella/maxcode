@@ -3,8 +3,8 @@
   GitHub Pages 404 → SPA redirect.
   GitHub Pages only serves `index.html` at the root by default. When someone
   hits /login or /dashboard directly, Pages returns this 404 page, which we
-  hijack to redirect back to `/?/login` (preserved path) so React Router can
-  pick it up. The index.html has a matching snippet that restores the URL.
+  hijack to redirect back to `/app.html?/login` (preserved path) so React Router can
+  pick it up. The portal entry has a matching snippet that restores the URL.
   Credit: https://github.com/rafgraph/spa-github-pages
 -->
 <html>
@@ -24,7 +24,7 @@
               .split("/")
               .slice(0, 1 + pathSegmentsToKeep)
               .join("/") +
-            "/?/" +
+            "/app.html?/" +
             l.pathname
               .slice(1)
               .split("/")

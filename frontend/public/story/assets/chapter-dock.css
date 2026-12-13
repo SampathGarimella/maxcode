@@ -1,0 +1,86 @@
+/* A single glass surface. Each dot and its title trade space inside it. */
+.chapter-nav{
+  --dock-ease:cubic-bezier(.22,.72,.26,1);
+  --dock-track:rgba(255,255,255,.10);
+  --dock-dot:rgba(255,255,255,.52);
+  --dock-ink:#fcfaf3;
+  top:max(20px,env(safe-area-inset-top));
+  width:max-content;max-width:calc(100vw - 18px);height:42px;
+  padding:0 18px;gap:0;box-shadow:none;border:0;
+  background:var(--dock-track);color:var(--dock-ink);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  transform:translate(-50%,-66px);opacity:0;pointer-events:none;
+  transition:transform 620ms var(--dock-ease),opacity 420ms var(--dock-ease),background-color 220ms ease,color 210ms ease;
+}
+.chapter-nav[data-underlay="light"]{
+  --dock-track:rgba(30,45,31,.11);
+  --dock-dot:rgba(25,37,25,.56);
+  --dock-ink:#111910;
+}
+.chapter-nav.visible,.chapter-nav:focus-within{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.chapter-nav a,.chapter-nav a[aria-current=true]{
+  position:relative;flex:0 0 auto;min-width:22px;height:100%;gap:0;
+  padding:0 7px;border-radius:0;background:none;color:inherit;scale:1;
+  font-weight:700;font-size:16px;letter-spacing:-.035em;white-space:nowrap;
+  transition:none;-webkit-tap-highlight-color:transparent;
+}
+.chapter-nav a:hover,.chapter-nav a:active,.chapter-nav a[data-pressed]{background:none;scale:1}
+.chapter-nav a::after,.chapter-nav a[aria-current=true]::after{display:none}
+.chapter-nav .nav-label,.chapter-nav [aria-current=true] .nav-label,.chapter-nav a:focus-visible .nav-label:not(:empty){
+  position:static;display:grid;grid-template-columns:0fr;overflow:hidden;
+  width:auto;height:auto;clip-path:none;opacity:0;pointer-events:none;
+  transition:grid-template-columns 570ms var(--dock-ease),opacity 270ms ease,transform 570ms var(--dock-ease);
+  transform:translateX(var(--dock-offset,-7px));
+}
+.chapter-nav .nav-title{display:block;min-width:0;overflow:hidden;line-height:1.12}
+.chapter-nav [aria-current=true] .nav-label{
+  grid-template-columns:1fr;opacity:1;transform:translateX(0);
+  transition:grid-template-columns 570ms var(--dock-ease),opacity 410ms var(--dock-ease),transform 570ms var(--dock-ease);
+}
+.chapter-nav .nav-dot{
+  display:block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--dock-dot);
+  transform:scale(1);opacity:1;
+  transition:width 570ms var(--dock-ease),transform 500ms var(--dock-ease),opacity 300ms ease,background-color 180ms ease;
+}
+.chapter-nav [aria-current=true] .nav-dot{width:0;transform:scale(.3);opacity:0}
+.chapter-nav a:is(:hover,:focus-visible) .nav-dot{background:var(--dock-ink)}
+.chapter-nav a:focus-visible{outline:2px solid currentColor;outline-offset:-3px;border-radius:99px}
+@supports not ((backdrop-filter:blur(24px)) or (-webkit-backdrop-filter:blur(24px))){
+  .chapter-nav{--dock-track:rgba(36,46,37,.95)}
+  .chapter-nav[data-underlay="light"]{--dock-track:rgba(230,234,222,.96)}
+}
+@media(max-width:670px){
+  .chapter-nav{padding-inline:12px;top:max(15px,env(safe-area-inset-top))}
+  .chapter-nav a,.chapter-nav a[aria-current=true]{font-size:13px;min-width:23px;padding-inline:7px}
+  .chapter-nav .nav-dot{width:7px;height:7px}
+}
+@media(max-width:350px){
+  .chapter-nav{padding-inline:9px}
+  .chapter-nav a,.chapter-nav a[aria-current=true]{font-size:12px;min-width:20px;padding-inline:6px}
+}
+@media(prefers-reduced-motion:reduce){.chapter-nav,.chapter-nav .nav-label,.chapter-nav .nav-dot{transition:none!important}}
+
+/* On phones the chapter label becomes a single expandable glass pill. */
+.phone-chapters{display:none}
+@media(max-width:900px){
+ .has-phone-chapters .chapter-nav{display:none}
+ .phone-chapters{display:block;position:fixed;z-index:10;inset-inline:clamp(16px,6vw,25px);top:max(15px,env(safe-area-inset-top));opacity:0;transform:translateY(-75px);pointer-events:none;transition:opacity 350ms ease,transform 480ms cubic-bezier(.22,.72,.26,1);color:#f7f4e8;--phone-surface:#f7f4e820}
+ .phone-chapters[data-underlay="light"]{color:#142318;--phone-surface:#18261d20}
+ .phone-chapters:is(.visible,:focus-within){opacity:1;transform:none;pointer-events:auto}
+ .phone-chapter-pill{background:var(--phone-surface);border-radius:22px;overflow:hidden;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);transition:background-color 180ms,color 180ms}
+ .phone-chapter-pill:has([aria-expanded=true]){background:#f2efe1;color:#142318;box-shadow:0 10px 35px #101a1229}
+ .phone-chapter-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0 16px;border:0;background:transparent;color:inherit;text-align:left;font-size:1rem;font-weight:700}
+ .phone-chapter-icon{display:grid;place-items:center;width:24px;height:24px}
+ .phone-chapter-icon::before,.phone-chapter-icon::after{content:"";grid-area:1/1;width:18px;height:2px;border-radius:2px;background:currentColor;transform:translateY(-3px);transition:transform 270ms ease}
+ .phone-chapter-icon::after{transform:translateY(3px)}
+ .phone-chapter-toggle[aria-expanded=true] .phone-chapter-icon::before{transform:rotate(45deg)}
+ .phone-chapter-toggle[aria-expanded=true] .phone-chapter-icon::after{transform:rotate(-45deg)}
+ .phone-chapter-panel{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows 420ms cubic-bezier(.22,.72,.26,1),opacity 230ms ease;overflow:hidden}
+ .phone-chapter-toggle[aria-expanded=true]+.phone-chapter-panel{grid-template-rows:1fr;opacity:1}
+ .phone-chapter-links{overflow:auto;min-height:0;max-height:calc(100dvh - 80px);display:flex;flex-direction:column}
+ .phone-chapter-links a{display:flex;align-items:center;flex:none;min-height:44px;padding:3px 16px;color:#526052;font-size:clamp(1.22rem,4.7vw,1.5rem);font-weight:730;letter-spacing:-.025em}
+ .phone-chapter-links a:last-child{margin-bottom:10px}
+ .phone-chapter-links a[aria-current],.phone-chapter-links a:hover{color:#142318}
+ .phone-chapters :focus-visible{outline-offset:-4px}
+}
+@media(max-width:900px) and (prefers-reduced-motion:reduce){.phone-chapters,.phone-chapter-panel,.phone-chapter-icon::before,.phone-chapter-icon::after{transition:none}}
