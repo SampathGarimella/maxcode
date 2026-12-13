@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
 import PublicFooter from "../components/PublicFooter";
-import PortalArt from "../components/PortalArt";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { ArrowLeft, Eye, EyeOff, UserCog, BriefcaseBusiness } from "lucide-react";
@@ -146,7 +145,7 @@ export default function RoleLoginPage({ role = "consultant" }) {
         </div>
       </header>
 
-      <main className="public-auth__main public-auth__main--split portal-role-layout">
+      <main className="public-auth__main public-auth__main--split">
         <section className="public-auth__intro">
           <div className="relative">
             <span className="public-auth__eyebrow">
@@ -237,7 +236,6 @@ export default function RoleLoginPage({ role = "consultant" }) {
             </div>
           )}
         </section>
-        <PortalArt />
       </main>
       <PublicFooter />
     </div>
