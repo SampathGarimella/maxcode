@@ -60,11 +60,6 @@ export default function CareersPage() {
               <Link className="public-careers__button careers-outline" to={profileUrl}>Candidate profile</Link>
             </div>
           </div>
-          <figure className="careers-hero__art" aria-hidden="true">
-            <img src="/story/assets/consulting-software-768.webp"
-              srcSet="/story/assets/consulting-software-768.webp 768w, /story/assets/consulting-software-1440.webp 1440w"
-              sizes="(max-width: 820px) 92vw, 43vw" width="768" height="432" alt="" fetchPriority="high" />
-          </figure>
         </section>
 
         <section className="careers-openings" id="open-roles" aria-labelledby="open-roles-title">
