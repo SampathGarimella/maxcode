@@ -126,13 +126,14 @@ export default function RoleLoginPage({ role = "consultant" }) {
     <div className="public-auth public-auth--role">
       <header className="public-auth__header">
         <div className="public-auth__header-inner">
-          <Link to="/" className="public-auth__brand" data-testid="brand-logo-link">
+          <Link to="/" reloadDocument className="public-auth__brand" data-testid="brand-logo-link">
             <img src="/story/assets/saturnmax-mark.png" width="36" height="36" alt="" />
             <span>SaturnMax Technologies</span>
           </Link>
           <div className="public-auth__nav">
             <Link
               to="/"
+              reloadDocument
               className="public-auth__home-link"
             >
               <ArrowLeft className="h-4 w-4" />
