@@ -37,8 +37,8 @@ export const ROLE_PORTAL_NAME = Object.freeze({
 });
 
 export const ROLE_PORTAL_LABEL = Object.freeze({
-  [ROLES.ADMIN]: "Employee/Admin Login",
-  [ROLES.EMPLOYEE]: "Employee/Admin Login",
+  [ROLES.ADMIN]: "Employee Login",
+  [ROLES.EMPLOYEE]: "Employee Login",
   [ROLES.CONSULTANT]: "Consultant Login",
   [ROLES.CANDIDATE]: "Candidate Login",
 });

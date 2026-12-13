@@ -22,7 +22,7 @@ const CONFIG = {
     Icon: BriefcaseBusiness,
   },
   employee: {
-    title: "Employee/Admin Login",
+    title: "Employee Login",
     eyebrow: "Operations portal",
     destination: "/employee-dashboard/hiring/candidates",
     allowedRoles: ["employee", "admin"],

@@ -438,7 +438,7 @@ export default function LoginPage() {
             <PortalLink
               to="/employee-login"
               Icon={UserCog}
-              title="Employee/Admin Login"
+              title="Employee Login"
               body="Candidates, consultants, client projects, and records."
             />
           </div>
