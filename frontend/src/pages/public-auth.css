@@ -103,3 +103,83 @@
 }
 .public-auth__nav [data-testid="top-login-menu-button"]:hover { background: #d3e7be; }
 .public-auth__nav [data-testid="top-login-menu-button"] svg { color: inherit; }
+
+/* Shared motion and interaction cues from the public homepage. */
+.public-auth {
+  --auth-ease: cubic-bezier(.22,.72,.26,1);
+  background: radial-gradient(ellipse at 72% 0%, #203326, transparent 48rem), var(--auth-forest);
+}
+.public-auth__header { background: #0c130f80; }
+.public-auth__header-inner { position: relative; justify-content: center; padding-block: 7px; }
+.public-auth__nav { position: absolute; inset-inline-end: clamp(14px,3.5vw,40px); }
+.public-auth__intro { background: #203326; border-color: #bcd79d35; }
+.public-auth__card { background: var(--auth-ivory); border: 1px solid #dce4cf; }
+.public-auth__submit { background: #142218; }
+.public-auth__submit:hover:not(:disabled) { background: #2d4630; }
+.public-auth__portal-link { background: #203326; }
+.public-auth__tabs { position: relative; isolation: isolate; }
+.public-auth__tabs::before {
+  content: ""; position: absolute; z-index: -1; inset-block: 4px; inset-inline-start: 4px;
+  width: calc((100% - 12px)/2); border-radius: 999px; background: var(--auth-sage);
+  transform: translateX(0); transition: transform 330ms var(--auth-ease);
+}
+.public-auth__candidate-column[data-mode="signup"] .public-auth__tabs::before { transform: translateX(calc(100% + 4px)); }
+.public-auth__tab[aria-selected="true"] { background: transparent; }
+.public-auth :is(.public-auth__tab,.public-auth__submit,.public-auth__oauth,.public-auth__eye,.public-auth__portal-link,.public-auth__home-link,.public-auth__inline-link,[data-testid="top-login-menu-button"]) {
+  transition: transform 230ms var(--auth-ease), background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 220ms var(--auth-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.public-auth :is(.public-auth__tab,.public-auth__submit,.public-auth__oauth,.public-auth__eye,.public-auth__portal-link,[data-testid="top-login-menu-button"]):active:not(:disabled) { transform: scale(.97); }
+.public-auth__eye:hover { background: #e7ecdc; }
+.public-auth__input { transition: border-color 180ms ease, box-shadow 200ms var(--auth-ease); }
+.public-auth__input:focus { border-color: #54754f; box-shadow: 0 0 0 3px #71956925; }
+.public-auth__nav [data-testid="top-login-menu-button"] + div {
+  transition: opacity 220ms ease, transform 300ms var(--auth-ease), visibility 220ms;
+}
+.public-auth__nav [data-testid="top-login-menu-button"][aria-expanded="false"] + div { visibility: hidden; }
+.public-auth__nav [data-testid="top-login-menu-button"] + div > div { background: var(--auth-paper); border-color: #bcd79d70; border-radius: 16px; }
+.public-auth__nav [role="menuitem"] { transition: background-color 180ms ease, transform 200ms var(--auth-ease); }
+.public-auth__nav [role="menuitem"]:is(:hover,:focus-visible) { background: #dbe5cc; }
+.public-auth__nav [role="menuitem"]:active { transform: scale(.98); }
+@media (hover:hover) and (pointer:fine) {
+  .public-auth :is(.public-auth__submit,.public-auth__oauth,.public-auth__portal-link,[data-testid="top-login-menu-button"]):hover:not(:disabled):not(:active) {
+    transform: translateY(-2px); box-shadow: 0 6px 18px #07120b30;
+  }
+}
+@media (max-width: 45em) {
+  .public-auth__header-inner { justify-content: space-between; }
+  .public-auth__nav { position: static; }
+  .public-auth__nav .public-auth__home-link { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .public-auth__header-inner { animation: auth-rise 360ms var(--auth-ease) both; }
+  .public-auth__tabs, .public-auth__intro { animation: auth-rise 480ms 35ms var(--auth-ease) both; }
+  .public-auth__card { animation: auth-rise 510ms 85ms var(--auth-ease) both; }
+  .public-auth__alternates { animation: auth-rise 500ms 135ms var(--auth-ease) both; }
+  .public-auth__candidate-column[data-mode="signin"] .public-auth__card :is(.public-auth__title,.public-auth__description,form) {
+    animation: auth-form-in 270ms var(--auth-ease) both;
+  }
+  .public-auth__candidate-column[data-mode="signup"] .public-auth__card :is(.public-auth__title,.public-auth__description,form) {
+    animation: auth-form-up 270ms var(--auth-ease) both;
+  }
+}
+@keyframes auth-rise { from { opacity: .48; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes auth-form-in { from { opacity: .64; transform: translateX(-5px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes auth-form-up { from { opacity: .64; transform: translateX(5px); } to { opacity: 1; transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .public-auth,.public-auth *,.public-auth *::before,.public-auth *::after { animation: none !important; transition: none !important; }
+  .public-auth :is(button,a):is(:hover,:active) { transform: none; }
+}
+
+/* Keep the shared app's blue defaults out of the public sign-in screens. */
+.public-auth :is(h1,h2,h3,h4) { font-family: "Inter Tight", Arial, sans-serif; }
+.public-auth .public-auth__intro-title { color: var(--auth-ivory); }
+.public-auth ::selection { color: var(--auth-ink); background: var(--auth-sage); }
+.public-auth input { caret-color: #325a39; }
+.public-auth__input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #fffdf4 inset;
+  -webkit-text-fill-color: var(--auth-ink);
+}
+.public-auth__nav [role="menuitem"] :is(.text-slate-900,.text-slate-500) { color: var(--auth-ink); }
+.public-auth__nav [role="menuitem"] p { color: var(--auth-muted); }
+body:has(.public-auth) [data-sonner-toast][data-type="info"] { border-color: #bcd79d; }

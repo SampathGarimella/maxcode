@@ -211,7 +211,7 @@ export default function LoginPage() {
       </header>
 
       <main className="public-auth__main">
-        <div className="public-auth__candidate-column">
+        <div className="public-auth__candidate-column" data-mode={tab}>
           <div className="public-auth__tabs" role="tablist" aria-label="Candidate account">
             {TABS.map((t) => (
               <button
