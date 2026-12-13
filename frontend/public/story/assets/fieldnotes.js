@@ -8,7 +8,7 @@
   const set = (el, name, n) => el.style.setProperty(name, n);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
-  const stage = $('[data-media-stage]');
+  const hero = $('.hero');
   const facts = $('[data-count-group]');
   const stats = all('article', facts).map(el => ({ el, bar: $('.bar', el), label: $('[data-count]', el) }));
   const approach = $('.approach');
@@ -104,7 +104,6 @@
   });
   phoneViewport.addEventListener('change', () => togglePhone(false));
   let active = -1;
-  let expandNow = null;
   let pendingChapter = -1;
   let settleTimer = 0;
   function clearPending() {
@@ -130,8 +129,7 @@
   function render() {
     frame = 0;
     const vp = window.innerHeight;
-    const stageBox = box(stage);
-    const showNav = stageBox.top < vp * .38 || window.scrollY > vp * .83;
+    const showNav = window.scrollY > 65 && (box(hero).bottom < vp * .64 || window.scrollY > vp * .83);
     nav.classList.toggle('visible', showNav);
     phoneNav.classList.toggle('visible', showNav || phoneOpen);
     let next = 0;
@@ -165,12 +163,6 @@
     }
 
     const noMotion = reduced.matches;
-    const expand = noMotion ? 0 : smooth(range(vp - stageBox.top, vp * .12, vp * .79));
-    if (expandNow === null || noMotion) expandNow = expand;
-    else expandNow += (expand - expandNow) * .22;
-    if (Math.abs(expand - expandNow) < .0018) expandNow = expand;
-    set(stage, '--expand', expandNow.toFixed(4));
-    if (expandNow !== expand) schedule();
     const statBox = box(facts);
     const rise = noMotion ? 1 : range(vp - statBox.top, vp * .24, vp * .75);
     stats.forEach(({bar,label}, i) => {

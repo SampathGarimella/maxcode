@@ -31,3 +31,5 @@
 }
 /* Keep the scroll-driven scene artwork from widening the page on phones. */
 @media(max-width:900px){html,body{overflow-x:clip}}
+
+.hero{padding-bottom:clamp(66px,9vw,138px)}
