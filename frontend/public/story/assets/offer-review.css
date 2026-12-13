@@ -33,3 +33,9 @@
 @media(max-width:900px){html,body{overflow-x:clip}}
 
 .hero{padding-bottom:clamp(66px,9vw,138px)}
+
+.industry-coverage{margin-top:clamp(20px,4vw,48px);padding:clamp(18px,3vw,30px);border:1px solid #29452b33;border-radius:20px;background:#e7ebdb}
+.industry-coverage h3{font-size:clamp(1.35rem,2.5vw,2rem);line-height:1.1;letter-spacing:-.035em;margin:0 0 12px}
+.industry-coverage ul{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:0}
+.industry-coverage li{background:#faf8ed;border:1px solid #29452b33;border-radius:100px;padding:.37rem .75rem;font-size:.95rem;line-height:1.35}
+.industry-coverage p{margin:12px 0 0;font-size:1rem;line-height:1.45;color:#344c38}
