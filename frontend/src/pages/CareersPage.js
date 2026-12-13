@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import PublicFooter from "../components/PublicFooter";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { fetchJobs } from "../lib/api";
@@ -30,8 +31,8 @@ export default function CareersPage() {
   };
 
   return (
-    <main className="public-careers">
-      <div className="public-careers__content">
+    <div className="public-careers footer-page">
+      <main className="public-careers__content">
         <a href="/">SaturnMax Technologies</a>
         <h1>Open roles at SaturnMax</h1>
         <p>Explore our current openings and apply through the Candidate Portal.</p>
@@ -50,7 +51,8 @@ export default function CareersPage() {
             </article>
           ))}
         </section>
-      </div>
-    </main>
+      </main>
+      <PublicFooter />
+    </div>
   );
 }
