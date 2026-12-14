@@ -434,13 +434,11 @@ export default function LoginPage() {
               to="/consultant-login"
               Icon={BriefcaseBusiness}
               title="Consultant Login"
-              body="Project, pay, tax, onboarding, and documents."
             />
             <PortalLink
               to="/employee-login"
               Icon={UserCog}
               title="Employee Login"
-              body="Candidates, consultants, client projects, and records."
             />
           </div>
         </div>
@@ -487,7 +485,7 @@ function LinkedInGlyph() {
   );
 }
 
-function PortalLink({ to, Icon, title, body }) {
+function PortalLink({ to, Icon, title }) {
   return (
     <Link
       to={to}
@@ -497,7 +495,6 @@ function PortalLink({ to, Icon, title, body }) {
         <Icon className="h-4 w-4" />
       </span>
       <div className="public-auth__portal-title">{title}</div>
-      <p className="public-auth__portal-copy">{body}</p>
     </Link>
   );
 }
